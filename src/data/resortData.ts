@@ -41,7 +41,7 @@ export interface Attraction {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'all' | 'rooms' | 'banquet' | 'pool' | 'dining' | 'outdoors';
+  category: 'all' | 'rooms' | 'banquet' | 'dining' | 'lounge' | 'outdoors';
   categoryLabel: string;
   src: string;
   originalSrc: string;
@@ -61,46 +61,66 @@ export interface Review {
 export const RESORT_INFO = {
   name: "The Vindhyasarthak Resort & Banquet",
   legalName: "The Vindhyasarthak Resort Hotel & Banquet",
+  googleMapsName: "The Vindhya Sarthak Resort",
   shortName: "Vindhya Sarthak Resort",
   tagline: "Away From Monotonous Life · Relax Your Mind",
   motto: "A Serene Haven Nestled Amidst Nature's Splendor",
-  description: "Located near BHU South Campus in Mirzapur at the foothills of the Vindhya mountains, The Vindhyasarthak Resort Hotel & Banquet is the region's premier luxury retreat for family vacations, royal weddings, grand banquets, corporate conclaves, and spiritual retreats to Vindhyachal Dham.",
+  description:
+    "Located near BHU South Campus in Mirzapur at the tranquil foothills of the Vindhya mountains, The Vindhyasarthak Resort Hotel & Banquet is a 22-room luxury retreat and premier wedding destination for family vacations, royal celebrations, corporate conclaves, and pilgrimages to Maa Vindhyavasini Dham.",
   address: {
-    street: "Robertganj Road, Near B.H.U South Campus, Belahra Mod, Dhanawal",
+    street: "Robertganj Road, Near B.H.U South Campus, Belahra Mod, Dhanawal / Patehara Kalan",
     city: "Mirzapur",
     state: "Uttar Pradesh",
     pincode: "231001",
     country: "India",
-    googleMapsUrl: "https://maps.google.com/?q=The+Vindhyasarthak+Resort+Mirzapur",
+    coordinates: {
+      lat: 25.0535451,
+      lng: 82.569148,
+    },
+    googleMapsUrl:
+      "https://www.google.com/maps/place/The+Vindhya+Sarthak+Resort/@25.0535451,82.5665731,802m/data=!3m2!1e3!4b1!4m9!3m8!1s0x398fbf998eb15ce3:0xa9c873b9c0562d32!5m2!4m1!1i2!8m2!3d25.0535451!4d82.569148!16s%2Fg%2F11wtkqxwg4",
+    googleMapsEmbedUrl:
+      "https://maps.google.com/maps?q=25.0535451,82.569148+(The+Vindhya+Sarthak+Resort)&z=15&output=embed",
   },
   phones: ["+91 7753001160", "+91 7753001137"],
   whatsapp: "+917753001160",
-  whatsappMessage: "Hello! I am interested in booking / event inquiry at The Vindhyasarthak Resort & Banquet. Please share details and availability.",
+  whatsappMessage:
+    "Hello! I am interested in booking / event inquiry at The Vindhyasarthak Resort & Banquet. Please share details and availability.",
   email: "info@thevindhyasarthakresort.com",
+  website: "https://thevindhyasarthakresort.com",
   timing: {
     checkIn: "12:00 PM",
     checkOut: "11:00 AM",
-    frontDesk: "24/7 Front Desk & Concierge Service",
+    frontDesk: "24/7 Front Desk & Travel Assistance",
     restaurant: "7:00 AM – 11:00 PM",
   },
+  transitDistances: [
+    { label: "BHU South Campus (Barkachha)", distance: "1.2 km", time: "3 mins" },
+    { label: "Mirzapur Railway Station (MZP)", distance: "11 km", time: "20 mins" },
+    { label: "Maa Vindhyavasini Temple", distance: "18 km", time: "25 mins" },
+    { label: "Varanasi Airport (VNS)", distance: "72 km", time: "90 mins" },
+  ],
   stats: [
-    { value: "4.8", label: "Guest Rating (Google & Direct)" },
+    { value: "4.8★", label: "Guest Rating (Google & Portals)" },
     { value: "1,500+", label: "Wedding Lawn Capacity" },
-    { value: "500+", label: "Air-Conditioned Banquet Guests" },
-    { value: "24/7", label: "Warm Indian Hospitality" },
+    { value: "500+", label: "AC Royal Banquet Guests" },
+    { value: "22", label: "Well-Appointed Rooms & Suites" },
   ],
   media: {
     logo: "/image/ResortLogo.png",
     video: "/video/resort.mp4",
     heroBg: "/image/about_bg.jpg",
-  }
+    facade: "/image/gallery_optimized/33.jpg",
+    lobby: "/image/blog/blog-3.jpg",
+    garden: "/image/blog/blog-2.jpg",
+  },
 };
 
 export const ROOMS: Room[] = [
   {
     id: "deluxe",
     name: "Deluxe Room",
-    tagline: "Serene retreat with mountain vistas & contemporary luxury",
+    tagline: "Serene retreat with hillside tranquility & contemporary comfort",
     priceINR: 2499,
     priceUSD: 30,
     sizeSqFt: 230,
@@ -110,33 +130,38 @@ export const ROOMS: Room[] = [
     },
     bed: "Plush King-Size Bed",
     image: "/image/deluxe.jpg",
-    gallery: ["/image/deluxe.jpg", "/image/room1.jpg", "/image/room2.jpg"],
-    description: "Experience unparalleled comfort and tranquil bliss in our Deluxe Room, thoughtfully appointed to provide a serene sanctuary for couples and travelers exploring Mirzapur and Vindhyachal.",
+    gallery: [
+      "/image/deluxe.jpg",
+      "/resort_assets/rooms/room3.jpg",
+      "/image/blog/blog-3.jpg",
+    ],
+    description:
+      "Experience restful comfort in our Deluxe Room, thoughtfully appointed with warm lighting, tufted upholstery, crisp linens, and peaceful hill-edge surroundings for couples and pilgrims visiting Mirzapur and Vindhyachal.",
     features: [
-      "Spacious room with stylish décor and warm ambiance",
-      "Plush king-size bed with hypoallergenic premium linens",
-      "En-suite designer bathroom with rainfall showerhead",
-      "Panoramic views of the green mountains and landscape",
-      "Individual climate control air conditioning",
-      "Bedside table and soft reading lamps"
+      "Stylishly finished 230 sq ft room with tufted King headboard",
+      "Hypoallergenic luxury bedding and soft reading sconces",
+      "En-suite modern bathroom with rainfall shower & toiletries",
+      "Tranquil hill-side atmosphere away from city congestion",
+      "Individual split air conditioning & blackout drapery",
+      "Full wooden wardrobe, luggage bench & bedside power ports",
     ],
     amenities: [
       "Complimentary Gourmet Breakfast",
-      "High-speed Free Wi-Fi",
-      "Minibar & Tea/Coffee Maker",
-      "Flat-screen HD TV",
-      "Bluetooth Speaker with Microphone",
-      "Iron and Ironing Board",
-      "Hairdryer, Plush Towels & Slippers",
-      "Complimentary Dental & Shaving Kits",
-      "Wardrobe, Hangers & Luggage Rack",
-      "24-Hour Room Service & Daily Housekeeping"
-    ]
+      "High-Speed Free Wi-Fi",
+      "Electric Kettle & Tea/Coffee Station",
+      "Flat-screen HD TV with Satellite",
+      "Complimentary Packaged Drinking Water",
+      "Iron & Ironing Board on Request",
+      "Plush Bath Towels & Guest Slippers",
+      "Dental & Shaving Amenities Kit",
+      "Full Wardrobe & Hangers",
+      "24-Hour Room Service & Daily Housekeeping",
+    ],
   },
   {
     id: "super-deluxe",
     name: "Super Deluxe Room",
-    tagline: "Expansive space, executive workstation & scenic lounge seating",
+    tagline: "Spacious interior, designer wall mouldings & refined lounge comfort",
     priceINR: 3499,
     priceUSD: 42,
     sizeSqFt: 300,
@@ -145,35 +170,40 @@ export const ROOMS: Room[] = [
       children: 1,
     },
     bed: "Plush King Bed or Twin Beds",
-    image: "/image/super_deluxe.jpg",
-    gallery: ["/image/super_deluxe.jpg", "/image/room3.jpg", "/image/room4.jpg"],
+    image: "/resort_assets/rooms/room3.jpg",
+    gallery: [
+      "/resort_assets/rooms/room3.jpg",
+      "/image/family_suite.jpg",
+      "/image/deluxe.jpg",
+    ],
     popular: true,
-    description: "Elevate your stay with our expansive Super Deluxe Room, designed for executives, discerning couples, and small families seeking elevated luxury, sitting lounge comfort, and work ergonomics.",
+    description:
+      "Elevate your stay in our spacious Super Deluxe Room, crafted for executives, small families, and wedding guests who value generous floor space, elegant wall framing, work desk convenience, and serene courtyard ambiance.",
     features: [
-      "Expansive 300 sq ft bedroom with curated seating area",
-      "Two-seater comfort sofa and polished coffee table",
-      "Ergonomic study table and work lamp for productivity",
-      "Sweeping panoramic views of the scenic Vindhya hills",
-      "Plush king-size bed or comfortable twin arrangements",
-      "Spacious luxury bath with rain shower & organic botanicals"
+      "Expansive 300 sq ft bedroom with curated heritage wall art",
+      "Comfortable lounge seating and polished coffee table",
+      "Dedicated work desk for business travelers & BHU visitors",
+      "Refreshing views of the Vindhya hills and landscaped lawns",
+      "Plush King-size bed or twin bed configuration on request",
+      "Spacious designer bathroom with 24-hour hot & cold water",
     ],
     amenities: [
       "Complimentary Buffet Breakfast",
       "High-Speed Free Wi-Fi",
-      "Minibar & Premium Tea / Coffee Station",
-      "Two-Seater Sofa & Coffee Table",
-      "Dedicated Study Desk & Lamp",
-      "Flat-screen TV with Satellite Channels",
-      "Bluetooth Sound System & Karaoke Mic",
+      "Minibar & Premium Tea / Coffee Maker",
+      "Lounge Seating & Coffee Table",
+      "Dedicated Study / Work Desk",
+      "Flat-screen Smart TV with Satellite",
+      "Complimentary Morning Tea & Water",
       "Iron & Ironing Station",
-      "Hairdryer, Bathrobe, Luxury Slippers",
-      "Express Laundry & Dry Cleaning Access"
-    ]
+      "Hairdryer & Premium Bath Toiletries",
+      "Express Laundry & 24/7 Room Service",
+    ],
   },
   {
     id: "family-suite",
     name: "Royal Family Suite",
-    tagline: "Grand master suite with dedicated living lounge & home comfort",
+    tagline: "Grand master suite with separate Chesterfield living lounge & study",
     priceINR: 4999,
     priceUSD: 60,
     sizeSqFt: 400,
@@ -183,86 +213,97 @@ export const ROOMS: Room[] = [
     },
     bed: "Master King Bedroom + Living Lounge",
     image: "/image/family_suite.jpg",
-    gallery: ["/image/family_suite.jpg", "/image/family_suite_long.jpg", "/image/room3.jpg"],
-    description: "Experience the ultimate in lavish comfort with our grand Family Suite. Featuring an expansive separate living room with full sofa suite, it is tailored for family holidays, wedding entourages, and extended vacationers.",
+    gallery: [
+      "/image/family_suite.jpg",
+      "/image/deluxe.jpg",
+      "/resort_assets/rooms/room3.jpg",
+    ],
+    description:
+      "Indulge in spacious privacy with our grand Royal Family Suite. Featuring a dedicated living lounge with tufted Chesterfield sofa, wooden writing desk, and glass-top coffee table alongside the master King bedroom, it is ideal for families and bridal parties.",
     features: [
-      "Expansive 400 sq ft layout with separate living room and master bedroom",
-      "Furnished lounge with 4-seater and 2-seater premium sofas & center table",
-      "Master bedroom with king-size plush bed and premium hand-stitched linens",
-      "Private balcony access with picturesque sunrise & hill views",
-      "Ideal for joint families, wedding guests, or long-stay travellers",
-      "VIP check-in and priority concierge hospitality"
+      "Expansive 400 sq ft suite with separate living lounge and bedroom",
+      "Tufted teal Chesterfield sofa lounge & center glass coffee table",
+      "Dedicated wooden workstation, dressing mirror & Smart TV",
+      "Master bedroom with plush King bed & crisp hotel linens",
+      "Ideal for joint families, wedding hosts & long-stay travelers",
+      "Priority check-in and attentive 24/7 hospitality",
     ],
     amenities: [
       "Complimentary Royal Breakfast Buffet",
-      "Welcome Drink & Fresh Fruit Basket on Arrival",
-      "4-Seater & 2-Seater Living Room Sofa Suite",
-      "Multiple Flat-Screen Smart TVs",
+      "Welcome Drink & Fruit Basket on Arrival",
+      "Separate Living Lounge with Sofa Suite",
+      "Large Flat-Screen Smart TV",
       "High-Speed Free Wi-Fi",
-      "Minibar, Refrigerator & Tea/Coffee Bar",
-      "Bluetooth Party Speaker with Wireless Mic",
-      "Twin Vanity & Rainfall Shower Bath",
-      "Iron, Ironing Board & Clothes Steamer",
-      "24/7 Dedicated Butler & Room Service"
-    ]
-  }
+      "Minibar, Electric Kettle & Refreshments",
+      "Dedicated Executive Study Table",
+      "Spacious Bath with Rainfall Shower",
+      "Iron, Ironing Board & Express Laundry",
+      "24/7 Dedicated Room & Butler Service",
+    ],
+  },
 ];
 
 export const AMENITIES: AmenityHighlight[] = [
   {
     id: "restaurant",
-    title: "Multicuisine & Desi Traditional Dining",
+    title: "Desi & Multicuisine Dining",
     category: "Culinary",
-    description: "Savor a gastronomic journey featuring authentic regional Awadhi & Purvanchali clay-pot dishes alongside world-class North Indian, Continental, and Chinese delicacies created by master chefs.",
+    description:
+      "Home to our celebrated Baati Chokha & Desi Traditional village-theme dining hall alongside North Indian, Tandoori, South Indian, Chinese, and Continental dishes prepared fresh.",
     icon: "Utensils",
-    badge: "Pure & Desi Flavors",
-    image: "/image/blog/blog-1.jpg"
+    badge: "Famous Baati Chokha",
+    image: "/image/gallery_optimized/26.jpg",
   },
   {
     id: "banquet",
     title: "Royal Banquet & Wedding Lawns",
     category: "Celebrations",
-    description: "Host unforgettable destination weddings, sangeet, ring ceremonies, and corporate galas. Features a pillar-less 500+ AC Banquet Hall and lush open lawns welcoming over 1,500 guests with complete event production.",
+    description:
+      "Host grand destination weddings, sangeet nights, and conferences in our chandelier-lit pillar-less AC Banquet Hall (500+ guests) and sprawling 1,500+ guest celebration lawns.",
     icon: "Sparkles",
-    badge: "Up to 1500+ Guests",
-    image: "/image/gallery_optimized/127.jpg"
+    badge: "500–1,500+ Guests",
+    image: "/image/about_bg.jpg",
   },
   {
     id: "swimming-pool",
-    title: "Scenic Hillview Swimming Pool",
+    title: "Hillview Pool & Kids Play Garden",
     category: "Recreation",
-    description: "Immerse yourself in crystal-clear azure waters surrounded by refreshing greenery, breezy mountain air, and comfortable poolside sun loungers suitable for both adults and children.",
+    description:
+      "Unwind by our scenic hillview swimming pool or spend relaxed afternoons in our manicured green lawn garden featuring swings, slides, and a dedicated children's play park.",
     icon: "Waves",
-    badge: "Clean & Family-Friendly",
-    image: "/image/gallery_optimized/1.jpg"
+    badge: "Family & Kids Friendly",
+    image: "/image/blog/blog-2.jpg",
   },
   {
     id: "game-club",
-    title: "Indoor & Outdoor Game Club",
+    title: "Desi Lounge & Indoor Game Club",
     category: "Leisure",
-    description: "Spend lively evenings with family and friends playing Carrom, Chess, Table Tennis, Badminton, and an array of board games in our dedicated activity lounge.",
+    description:
+      "Gather with family inside our rustic mud-art village lounge for friendly rounds of Carrom, Chess, and traditional khatiya-style relaxation with freshly brewed kulhad chai.",
     icon: "Gamepad2",
-    badge: "Fun For All Ages",
-    image: "/image/gallery_optimized/20.jpg"
+    badge: "Carrom · Chess · Tea",
+    image: "/image/gallery_optimized/10.jpg",
   },
   {
-    id: "gymnasium",
-    title: "Wellness & Gymnasium",
-    category: "Fitness",
-    description: "Stay invigorated with our on-site fitness area equipped with cardio treadmills, cross trainers, free weights, and stretching mats amidst tranquil natural morning breeze.",
+    id: "lobby-wellness",
+    title: "Grand Atrium, Gym & 24/7 Desk",
+    category: "Hospitality",
+    description:
+      "Step into our double-height crystal chandelier reception atrium with 24/7 front desk support, fitness area, free private parking, and high-speed resort Wi-Fi.",
     icon: "Dumbbell",
-    badge: "Complimentary For Guests",
-    image: "/image/gallery_optimized/18.jpg"
+    badge: "24/7 Concierge & Parking",
+    image: "/image/blog/blog-3.jpg",
   },
   {
     id: "car-rental",
     title: "Sightseeing & Chauffeur Fleet",
     category: "Travel Desk",
-    description: "Direct doorstep car rentals and guided tour packages to famous Mirzapur waterfalls, Vindhyachal Maa Vindhyavasini Temple, Chunar Fort, and Varanasi airport pickups.",
+    description:
+      "Book sanitized AC sedans and SUVs straight from our front porch for Maa Vindhyavasini darshan, Wyndham Falls, Sirsi Dam, Chunar Fort, and Varanasi Airport transfers.",
     icon: "Car",
-    badge: "Guided Tour Service",
-    image: "/image/gallery_optimized/23.jpg"
-  }
+    badge: "Temples & Waterfalls",
+    image: "/image/gallery_optimized/33.jpg",
+  },
 ];
 
 export const SIGHTSEEING: Attraction[] = [
@@ -272,8 +313,13 @@ export const SIGHTSEEING: Attraction[] = [
     distance: "18 km",
     driveTime: "25 mins",
     category: "Spiritual",
-    description: "One of the 51 sacred Shaktipeeths of India, situated on the sacred banks of Mother Ganga. Millions visit yearly for darshan of Goddess Durga, Maha Saraswati, and Maha Kali.",
-    highlights: ["Shaktipeeth Pilgrimage", "Ganga Aarti", "Trikon Parikrama (Vindhyachal - Kali Khoh - Ashtabhuja)"]
+    description:
+      "One of the sacred Shaktipeeths of India situated on the banks of the holy Ganga. Devotees from across the nation visit for darshan and the Trikon Parikrama of Vindhyavasini, Ashtabhuja, and Kali Khoh.",
+    highlights: [
+      "Sacred Shaktipeeth",
+      "Evening Ganga Aarti",
+      "Trikon Parikrama Circuit",
+    ],
   },
   {
     id: "wyndham-falls",
@@ -281,8 +327,13 @@ export const SIGHTSEEING: Attraction[] = [
     distance: "14 km",
     driveTime: "20 mins",
     category: "Waterfall",
-    description: "A picturesque cascading waterfall situated amidst rocky cliffs and lush green forests. Ideal for serene picnics, photography, and gentle water wading.",
-    highlights: ["Natural Rock Formations", "Scenic Viewpoints", "Family Picnic Haven"]
+    description:
+      "A scenic terraced waterfall surrounded by sandstone cliffs and quiet forest greenery, cherished for morning nature drives, photography, and peaceful family picnics.",
+    highlights: [
+      "Sandstone Cascades",
+      "Forest Viewpoints",
+      "Family Picnic Spot",
+    ],
   },
   {
     id: "sirsi-dam",
@@ -290,8 +341,13 @@ export const SIGHTSEEING: Attraction[] = [
     distance: "32 km",
     driveTime: "40 mins",
     category: "Waterfall",
-    description: "A magnificent reservoir and seasonal cascading waterfall where water plunges down deep stone tiers surrounded by wild nature and hills.",
-    highlights: ["Panoramic Reservoir Vistas", "Rushing White Water Cascades", "Migratory Birds"]
+    description:
+      "Expansive reservoir and seasonal waterfall plunging across dramatic rocky steps amid the tranquil Vindhya plateau.",
+    highlights: [
+      "Panoramic Reservoir",
+      "Seasonal Cascades",
+      "Sunset Photography",
+    ],
   },
   {
     id: "lakhaniya-dari",
@@ -299,8 +355,13 @@ export const SIGHTSEEING: Attraction[] = [
     distance: "38 km",
     driveTime: "50 mins",
     category: "Waterfall",
-    description: "Deep jungle gorges and a 100-foot waterfall renowned for trekking, nature walks, and cool crystal mountain pools nestled in the Vindhya range.",
-    highlights: ["Jungle Trekking Trail", "Majestic 100ft Drop", "Unspoiled Wilderness"]
+    description:
+      "A breathtaking jungle gorge and 100-foot waterfall renowned for nature trails, misty monsoon vistas, and unspoiled hillside wilderness.",
+    highlights: [
+      "Forest Trekking Trail",
+      "100ft Waterfall Drop",
+      "Vindhya Wilderness",
+    ],
   },
   {
     id: "chunar-fort",
@@ -308,8 +369,13 @@ export const SIGHTSEEING: Attraction[] = [
     distance: "42 km",
     driveTime: "55 mins",
     category: "Heritage",
-    description: "Ancient stone fort dating back to King Vikramaditya and Sher Shah Suri, offering dramatic views over the meandering Ganga and legendary legends of Chandrakanta.",
-    highlights: ["16th-Century Architecture", "Bhartrihari Samadhi", "Sun Dial & Panoramic Ganga Bluff"]
+    description:
+      "Centuries-old sandstone fort perched above a sweeping bend of the River Ganga, linked with heritage architecture and panoramic river bluffs.",
+    highlights: [
+      "Historic Architecture",
+      "Bhartrihari Samadhi",
+      "Ganga River Overlook",
+    ],
   },
   {
     id: "bhu-south-campus",
@@ -317,147 +383,167 @@ export const SIGHTSEEING: Attraction[] = [
     distance: "1.2 km",
     driveTime: "3 mins",
     category: "Campus",
-    description: "The sprawling 2,700-acre green satellite campus of Banaras Hindu University, featuring state-of-the-art agricultural research, botanical reserves, and quiet tree-lined avenues.",
-    highlights: ["Neighboring Institution", "2,700 Acres Greenery", "Academic & Research Hub"]
-  }
+    description:
+      "Our immediate neighbor: the sprawling 2,700-acre green satellite campus of Banaras Hindu University, ideal for visiting faculty, parents, students, and conference delegates.",
+    highlights: [
+      "3 Mins From Resort",
+      "2,700 Acres Greenery",
+      "Academic Conference Hub",
+    ],
+  },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "g1",
-    title: "Crystal Azure Swimming Pool",
-    category: "pool",
-    categoryLabel: "Swimming Pool",
-    src: "/image/gallery_optimized/1.jpg",
-    originalSrc: "/image/gallery/1.jpg",
-    caption: "Family swimming pool overlooking the hills and manicured lawns"
+    title: "Grand AC Royal Banquet Hall",
+    category: "banquet",
+    categoryLabel: "Royal Banquet",
+    src: "/image/about_bg.jpg",
+    originalSrc: "/image/about_bg.jpg",
+    caption:
+      "Pillar-less chandelier-lit hall with plush tufted seating for weddings & 500+ guest summits",
   },
   {
     id: "g2",
-    title: "Grand Royal Banquet & Stage",
-    category: "banquet",
-    categoryLabel: "Royal Banquet",
-    src: "/image/gallery_optimized/127.jpg",
-    originalSrc: "/image/gallery/127.jpg",
-    caption: "Fully air-conditioned pillar-less banquet hall dressed for high-profile weddings"
+    title: "Resort Facade & Baati Chokha Wall",
+    category: "outdoors",
+    categoryLabel: "Resort Exterior",
+    src: "/image/gallery_optimized/33.jpg",
+    originalSrc: "/image/gallery_optimized/33.jpg",
+    caption:
+      "Crisp white arched facade and iconic 'I ♥ बाटी चोखा' culinary courtyard on Robertganj Road",
   },
   {
     id: "g3",
-    title: "Lush Evening Celebration Lawns",
-    category: "outdoors",
-    categoryLabel: "Wedding Lawns",
-    src: "/image/gallery_optimized/131.jpg",
-    originalSrc: "/image/gallery/131.jpg",
-    caption: "Festive ambient lighting across the expansive resort party lawns"
+    title: "Grand Chandelier Reception Atrium",
+    category: "rooms",
+    categoryLabel: "Lobby & Atrium",
+    src: "/image/blog/blog-3.jpg",
+    originalSrc: "/image/blog/blog-3.jpg",
+    caption:
+      "Double-height cascading crystal chandelier welcoming guests to 24/7 hospitality",
   },
   {
     id: "g4",
-    title: "Resort Entrance & Grand Facade",
-    category: "outdoors",
-    categoryLabel: "Resort Facade",
-    src: "/image/gallery_optimized/141.jpg",
-    originalSrc: "/image/gallery/141.jpg",
-    caption: "Welcoming driveway and architectural night illumination"
+    title: "Authentic Baati Chokha Thali",
+    category: "dining",
+    categoryLabel: "Desi Dining",
+    src: "/image/gallery_optimized/26.jpg",
+    originalSrc: "/image/gallery_optimized/26.jpg",
+    caption:
+      "Traditional wood-fired Baati, roasted Chokha, Dal Tadka, Raita & pure desi ghee served on leaf platters",
   },
   {
     id: "g5",
-    title: "Deluxe Suite King Bed",
-    category: "rooms",
-    categoryLabel: "Rooms & Suites",
-    src: "/image/gallery_optimized/10.jpg",
-    originalSrc: "/image/gallery/10.jpg",
-    caption: "Plush King bedding and curated interiors for sound, peaceful sleep"
+    title: "Desi Mud-Art Restaurant Hall",
+    category: "dining",
+    categoryLabel: "Desi Dining",
+    src: "/image/gallery_optimized/18.jpg",
+    originalSrc: "/image/gallery_optimized/18.jpg",
+    caption:
+      "Hand-painted Warli & folk mud walls with bamboo roofing and low-seating gaddi bolsters",
   },
   {
     id: "g6",
-    title: "Executive Work & Lounge Space",
+    title: "Royal Family Suite Living Lounge",
     category: "rooms",
-    categoryLabel: "Rooms & Suites",
-    src: "/image/gallery_optimized/11.jpg",
-    originalSrc: "/image/gallery/11.jpg",
-    caption: "Super Deluxe ergonomic study desk and seating corner"
+    categoryLabel: "Suites & Rooms",
+    src: "/image/family_suite.jpg",
+    originalSrc: "/image/family_suite.jpg",
+    caption:
+      "Spacious suite lounge featuring tufted teal Chesterfield sofa, study desk & Smart TV",
   },
   {
     id: "g7",
-    title: "Banqueting Dining Hall",
-    category: "dining",
-    categoryLabel: "Dining & Food",
-    src: "/image/gallery_optimized/18.jpg",
-    originalSrc: "/image/gallery/18.jpg",
-    caption: "Generous seating layout for lavish wedding feasts and family gatherings"
+    title: "Deluxe King Bedroom",
+    category: "rooms",
+    categoryLabel: "Suites & Rooms",
+    src: "/image/deluxe.jpg",
+    originalSrc: "/image/deluxe.jpg",
+    caption:
+      "Plush King bed, quilted velvet headboard and warm reading sconces for restful sleep",
   },
   {
     id: "g8",
-    title: "Poolside Loungers & Open Terrace",
-    category: "pool",
-    categoryLabel: "Swimming Pool",
-    src: "/image/gallery_optimized/20.jpg",
-    originalSrc: "/image/gallery/20.jpg",
-    caption: "Soak in the golden sunset while unwinding by the poolside"
+    title: "Kids Play Park & Green Garden",
+    category: "outdoors",
+    categoryLabel: "Garden & Lawn",
+    src: "/image/blog/blog-2.jpg",
+    originalSrc: "/image/blog/blog-2.jpg",
+    caption:
+      "Lush landscaped lawn with slides, swings and safe family recreation zones",
   },
   {
     id: "g9",
-    title: "Night Garden Illumination",
-    category: "outdoors",
-    categoryLabel: "Wedding Lawns",
-    src: "/image/gallery_optimized/22.jpg",
-    originalSrc: "/image/gallery/22.jpg",
-    caption: "Royal lighting arrangement creating an enchanting atmosphere"
+    title: "Charcoal Paneer Tikka Platter",
+    category: "dining",
+    categoryLabel: "Multicuisine Food",
+    src: "/image/gallery_optimized/131.jpg",
+    originalSrc: "/image/gallery_optimized/131.jpg",
+    caption:
+      "Smoky tandoori marinated cottage cheese skewers served fresh with mint chutney",
   },
   {
     id: "g10",
-    title: "Lawn Mandap & Stage Pavilion",
-    category: "banquet",
-    categoryLabel: "Royal Banquet",
-    src: "/image/gallery_optimized/23.jpg",
-    originalSrc: "/image/gallery/23.jpg",
-    caption: "Grand mandap setup ready for auspicious nuptials under the open sky"
+    title: "Village-Theme Carrom Lounge",
+    category: "lounge",
+    categoryLabel: "Game Club",
+    src: "/image/gallery_optimized/10.jpg",
+    originalSrc: "/image/gallery_optimized/10.jpg",
+    caption:
+      "Handcrafted mandala mural & woven bamboo mudha seating for indoor carrom matches",
   },
   {
     id: "g11",
-    title: "Multicuisine Culinary Preparation",
-    category: "dining",
-    categoryLabel: "Dining & Food",
-    src: "/image/gallery_optimized/26.jpg",
-    originalSrc: "/image/gallery/26.jpg",
-    caption: "Freshly prepared vegetarian & regional gourmet delights"
+    title: "Chess & Khatiya Lounge Corner",
+    category: "lounge",
+    categoryLabel: "Game Club",
+    src: "/image/gallery_optimized/22.jpg",
+    originalSrc: "/image/gallery_optimized/22.jpg",
+    caption:
+      "Traditional woven khatiya cots and wooden chessboard corner inside the Desi lounge",
   },
   {
     id: "g12",
-    title: "Green Hillside Courtyard",
-    category: "outdoors",
-    categoryLabel: "Landscape",
-    src: "/image/gallery_optimized/33.jpg",
-    originalSrc: "/image/gallery/33.jpg",
-    caption: "Eco-friendly natural campus surrounded by fresh mountain air"
+    title: "Crispy Golden Masala Dosa",
+    category: "dining",
+    categoryLabel: "Multicuisine Food",
+    src: "/image/gallery_optimized/141.jpg",
+    originalSrc: "/image/gallery_optimized/141.jpg",
+    caption:
+      "Fresh South Indian golden crepe served with hot sambar and coconut-tomato chutneys",
   },
   {
     id: "g13",
-    title: "Evening Bonfire & Music Patio",
-    category: "outdoors",
-    categoryLabel: "Outdoors",
-    src: "/image/gallery_optimized/37.jpg",
-    originalSrc: "/image/gallery/37.jpg",
-    caption: "Gather under the starlit sky for acoustic music and warm conversation"
+    title: "Super Deluxe Suite Bedroom",
+    category: "rooms",
+    categoryLabel: "Suites & Rooms",
+    src: "/resort_assets/rooms/room3.jpg",
+    originalSrc: "/resort_assets/rooms/room3.jpg",
+    caption:
+      "Bright contemporary double room with framed botanical art and crisp hotel linens",
   },
   {
     id: "g14",
-    title: "Resort Lobby & Reception",
-    category: "rooms",
-    categoryLabel: "Lobby",
-    src: "/image/gallery_optimized/65.jpg",
-    originalSrc: "/image/gallery/65.jpg",
-    caption: "Warm hospitality and smooth 24/7 check-in assistance"
+    title: "Crispy Cutlet & Vegetable Platter",
+    category: "dining",
+    categoryLabel: "Multicuisine Food",
+    src: "/image/gallery_optimized/1.jpg",
+    originalSrc: "/image/gallery_optimized/1.jpg",
+    caption:
+      "Golden herb-crusted vegetable cutlets garnished with hand-carved garden salad",
   },
   {
     id: "g15",
-    title: "Landscape Sunset View",
-    category: "outdoors",
-    categoryLabel: "Landscape",
-    src: "/image/gallery_optimized/9.jpg",
-    originalSrc: "/image/gallery/9.jpg",
-    caption: "Dramatic twilight colors over the rolling Vindhya mountains"
-  }
+    title: "Traditional Gaddi & Free Wi-Fi Zone",
+    category: "dining",
+    categoryLabel: "Desi Dining",
+    src: "/image/gallery_optimized/23.jpg",
+    originalSrc: "/image/gallery_optimized/23.jpg",
+    caption:
+      "Air-conditioned rural-heritage dining hall ideal for family feasts and group lunches",
+  },
 ];
 
 export const REVIEWS: Review[] = [
@@ -468,7 +554,8 @@ export const REVIEWS: Review[] = [
     occasion: "Family Weekend & Vindhyachal Darshan",
     rating: 5,
     date: "October 2026",
-    comment: "The Vindhyasarthak Resort is an absolute gem! Far away from the city traffic, peaceful hill surroundings, very spacious and clean Deluxe rooms, and the food in the Desi restaurant was delicious. Perfect base for visiting Maa Vindhyavasini and Wyndham falls."
+    comment:
+      "The Vindhyasarthak Resort is a peaceful retreat away from city traffic! Very clean and spacious rooms, courteous hospitality staff, and the authentic Baati Chokha in the Desi restaurant was unforgettable. Ideal base for Maa Vindhyavasini & Wyndham Falls.",
   },
   {
     id: "r2",
@@ -477,7 +564,8 @@ export const REVIEWS: Review[] = [
     occasion: "Destination Wedding & Sangeet",
     rating: 5,
     date: "December 2025",
-    comment: "We hosted our sister's wedding on their grand lawn and banquet hall. With over 900 guests, the catering, decor, and room arrangements were handled with flawless professionalism. All guests praised the royal hospitality!"
+    comment:
+      "We hosted our sister's wedding across their grand lawn and chandelier banquet hall. For 900+ guests, the catering, stage decor, parking, and room blocks were managed smoothly. Every guest complimented the ambience!",
   },
   {
     id: "r3",
@@ -486,42 +574,44 @@ export const REVIEWS: Review[] = [
     occasion: "Corporate Conclave & Retreat",
     rating: 5,
     date: "February 2026",
-    comment: "Excellent banquet facilities with great audiovisual setup for our 2-day team retreat. The swimming pool area and evening lawn arrangements made our team feel completely rejuvenated."
+    comment:
+      "Impressive pillar-less AC banquet hall for our 2-day company summit near BHU South Campus. Comfortable suites, quick service, and relaxed evenings playing carrom and chess in the village lounge.",
   },
   {
     id: "r4",
     author: "Shalini Tripathi",
     location: "BHU South Campus / Mirzapur",
-    occasion: "Family Anniversary Dinner",
+    occasion: "Family Celebration Dinner",
     rating: 5,
     date: "January 2026",
-    comment: "The staff is exceptionally courteous. Having both multicuisine and authentic local Purvanchali food in one resort is a treat. The kids loved the pool and game club."
-  }
+    comment:
+      "Super convenient right near Barkachha Campus! Both the multicuisine dishes and the Desi Baati Chokha corner are top-notch, and kids absolutely loved the green garden play area.",
+  },
 ];
 
 export const FAQS = [
   {
     q: "Where is The Vindhyasarthak Resort located?",
-    a: "The resort is situated on Robertganj Road near BHU South Campus (Barkachha), Belahra Mod, Dhanawal, Mirzapur, Uttar Pradesh (Pincode: 231001). It is approximately 20 minutes from Mirzapur Railway Station and 25 minutes from Vindhyachal Dham Temple."
+    a: "The resort is situated on Robertganj Road near BHU South Campus (Barkachha), Belahra Mod, Dhanawal / Patehara Kalan, Mirzapur, Uttar Pradesh - 231001. It is ~3 minutes from BHU South Campus, ~20 minutes from Mirzapur Railway Station (11 km), and ~25 minutes from Maa Vindhyavasini Temple.",
   },
   {
     q: "What are the check-in and check-out timings?",
-    a: "Standard check-in is at 12:00 PM and check-out is at 11:00 AM. Early check-in or late check-out is subject to room availability upon prior request."
+    a: "Standard check-in starts from 12:00 PM – 1:00 PM and check-out is at 11:00 AM. Valid government photo ID (Aadhaar, Passport, or Driving License) is required at check-in. Early check-in or late check-out is accommodated subject to room availability.",
   },
   {
-    q: "Can the resort arrange transportation for Vindhyachal Temple & Waterfalls?",
-    a: "Yes! We have an on-site travel desk that provides sanitized chauffeur-driven cars for temple darshan (Vindhyachal, Ashtabhuja, Kali Khoh), scenic waterfall excursions (Wyndham, Sirsi, Lakhaniya Dari), and pickups/drops from Varanasi Airport and Mirzapur Station."
+    q: "Can the resort arrange cabs for Vindhyachal Temple & Waterfalls?",
+    a: "Yes! Our 24/7 front office and travel desk arranges sanitized chauffeur-driven Sedans and SUVs for Maa Vindhyavasini Temple darshan, Wyndham Falls (14 km), Sirsi Dam (32 km), Lakhaniya Dari (38 km), Chunar Fort (42 km), Mirzapur Railway Station, and Varanasi Airport transfers.",
   },
   {
-    q: "What banquet and wedding facilities do you provide?",
-    a: "We offer a sprawling wedding lawn accommodating 1,500+ guests and an air-conditioned banquet hall for 500+ guests, equipped with stage setup, customized lighting, mandap décor, live food stalls, dedicated dance floor, and guest room blocks."
+    q: "What wedding, banquet, and conference facilities do you offer?",
+    a: "We offer a sprawling open wedding lawn accommodating 1,500+ guests alongside our grand chandelier-lit pillar-less AC banquet hall for 500+ guests, complete with custom floral mandap decor, DJ/sound setup, bridal suites, 100% power backup, valet parking, and multi-cuisine catering.",
   },
   {
-    q: "Are swimming pool and recreational facilities free for in-house guests?",
-    a: "Yes, access to our mountain-view swimming pool, gymnasium, and indoor Game Club (Carrom, Chess, Table Tennis) is complimentary for all staying guests."
+    q: "What recreation facilities are available for families and children?",
+    a: "Guests enjoy complimentary access to our scenic swimming pool, manicured garden and children's play park, indoor Game Club (Carrom, Chess, board games) inside our Desi lounge, fitness area, and free private on-site parking.",
   },
   {
     q: "What dining options are available at the resort?",
-    a: "Guests can enjoy our Multicuisine Restaurant (North Indian, Chinese, Continental, Tandoori) and our Desi Traditional Restaurant serving authentic regional cuisine. Pure vegetarian catering is also available."
-  }
+    a: "Enjoy authentic Purvanchali specialties (including our signature Baati Chokha and Handi dishes) in our themed Desi Traditional Restaurant, alongside North Indian, Tandoori, South Indian, Chinese, and Continental cuisine in our Multicuisine & Poolside Dining area (7:00 AM – 11:00 PM).",
+  },
 ];

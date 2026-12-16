@@ -1,6 +1,7 @@
 import React from 'react';
 import { RESORT_INFO } from '../data/resortData';
-import { MapPin, Phone, Mail, MessageCircle, Calendar } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, Calendar, ExternalLink } from 'lucide-react';
+import { motion } from 'motion/react';
 
 interface FooterProps {
   onOpenBooking: () => void;
@@ -9,8 +10,8 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   return (
     <footer className="bg-neutral-950 border-t border-neutral-900 text-neutral-400 text-xs">
-      
-      {/* Upper Newsletter / Quick CTA strip */}
+
+      {/* Upper Quick CTA strip */}
       <div className="border-b border-neutral-900/80 py-10 bg-neutral-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
@@ -18,18 +19,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               Planning a Stay or Grand Wedding Celebration?
             </h4>
             <p className="text-neutral-400 text-xs sm:text-sm mt-1">
-              Connect directly with our general manager for custom wedding decor and group tariff offers.
+              Connect directly with our 24/7 front office for room tariffs, wedding lawns, and custom group packages.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={onOpenBooking}
               className="px-5 py-2.5 bg-white hover:bg-neutral-100 text-neutral-950 font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
             >
               <Calendar className="w-4 h-4 text-amber-600" />
               <span>Book Online</span>
-            </button>
-            <a
+            </motion.button>
+            <motion.a
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -37,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Reservation Desk</span>
-            </a>
+            </motion.a>
           </div>
         </div>
       </div>
@@ -45,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          
+
           {/* Col 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
@@ -53,6 +59,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 src={RESORT_INFO.media.logo}
                 alt="The Vindhyasarthak Resort"
                 className="h-12 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                 }}
@@ -68,21 +76,39 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
 
             <p className="text-xs text-neutral-400 leading-relaxed pr-6">
-              A serene haven nestled amidst nature's splendor on Robertganj Road near BHU South Campus Barkachha, Dhanawal, Mirzapur. Offering panoramic hill views, royal marriage lawns, air-conditioned banquet halls, and authentic regional Awadhi dining.
+              A 22-room serene retreat nestled amidst Vindhya foothills on Robertganj Road near BHU South Campus Barkachha (1.2 km), Mirzapur. Offering royal 1,500+ guest marriage lawns, pillar-less AC banquet hall, swimming pool, and signature Desi Baati Chokha dining.
             </p>
 
-            <div className="pt-2 text-neutral-300 space-y-1 text-xs">
-              <p className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>{RESORT_INFO.address.street}, Mirzapur-231001, UP</span>
-              </p>
+            <div className="pt-2 text-neutral-300 space-y-1.5 text-xs">
+              <a
+                href={RESORT_INFO.address.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2 hover:text-amber-400 transition-colors group"
+              >
+                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span className="inline-flex items-center gap-1.5 flex-wrap">
+                  <span>{RESORT_INFO.address.street}, {RESORT_INFO.address.city}-{RESORT_INFO.address.pincode}, UP</span>
+                  <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0" />
+                </span>
+              </a>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>+91 7753001160 / +91 7753001137</span>
+                <span className="tabular-nums">
+                  <a href={`tel:${RESORT_INFO.phones[0]}`} className="hover:text-amber-400 transition-colors">
+                    {RESORT_INFO.phones[0]}
+                  </a>
+                  {' / '}
+                  <a href={`tel:${RESORT_INFO.phones[1]}`} className="hover:text-amber-400 transition-colors">
+                    {RESORT_INFO.phones[1]}
+                  </a>
+                </span>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>{RESORT_INFO.email}</span>
+                <a href={`mailto:${RESORT_INFO.email}`} className="hover:text-amber-400 transition-colors">
+                  {RESORT_INFO.email}
+                </a>
               </p>
             </div>
           </div>
@@ -110,8 +136,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={onOpenBooking}
-                  className="text-amber-400 hover:underline font-semibold cursor-pointer"
+                  className="text-amber-400 hover:underline font-semibold cursor-pointer text-left"
                 >
                   Check Instant Tariff & Availability →
                 </button>
@@ -132,27 +159,27 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               </li>
               <li>
                 <a href="#banquets" className="hover:text-amber-400 transition-colors">
-                  Air Conditioned Banquet Hall (500+ Pax)
+                  AC Banquet Hall (500+ Pax)
                 </a>
               </li>
               <li>
                 <a href="#dining" className="hover:text-amber-400 transition-colors">
-                  Desi Traditional Restaurant
+                  Desi Baati Chokha Restaurant
                 </a>
               </li>
               <li>
                 <a href="#dining" className="hover:text-amber-400 transition-colors">
-                  Multicuisine & Poolside Bar
+                  Multicuisine Dining & Bar
                 </a>
               </li>
               <li>
                 <a href="#facilities" className="hover:text-amber-400 transition-colors">
-                  Hillview Swimming Pool & Gym
+                  Swimming Pool & Kids Garden
                 </a>
               </li>
               <li>
                 <a href="#facilities" className="hover:text-amber-400 transition-colors">
-                  Indoor & Outdoor Game Club
+                  Desi Lounge & Game Club
                 </a>
               </li>
             </ul>
@@ -161,12 +188,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           {/* Col 4: Pilgrimage & Sightseeing */}
           <div className="space-y-3">
             <h4 className="text-sm font-bold text-white uppercase tracking-wider">
-              Mirzapur Excursions
+              Mirzapur & Transit
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <a href="#sightseeing" className="hover:text-amber-400 transition-colors">
-                  Maa Vindhyavasini Temple (18 km)
+                  BHU South Campus (1.2 km)
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="hover:text-amber-400 transition-colors">
+                  Mirzapur Rly Station (11 km)
                 </a>
               </li>
               <li>
@@ -176,22 +208,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               </li>
               <li>
                 <a href="#sightseeing" className="hover:text-amber-400 transition-colors">
+                  Maa Vindhyavasini Temple (18 km)
+                </a>
+              </li>
+              <li>
+                <a href="#sightseeing" className="hover:text-amber-400 transition-colors">
                   Sirsi Dam & Waterfalls (32 km)
                 </a>
               </li>
               <li>
                 <a href="#sightseeing" className="hover:text-amber-400 transition-colors">
-                  Lakhaniya Dari Falls (38 km)
-                </a>
-              </li>
-              <li>
-                <a href="#sightseeing" className="hover:text-amber-400 transition-colors">
-                  Chunar Fort & Ganga Bluff (42 km)
-                </a>
-              </li>
-              <li>
-                <a href="#sightseeing" className="hover:text-amber-400 transition-colors">
-                  BHU South Campus Barkachha (1 km)
+                  Lakhaniya Dari & Chunar Fort
                 </a>
               </li>
             </ul>
@@ -205,9 +232,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             © {new Date().getFullYear()} The Vindhyasarthak Resort Hotel & Banquet. All Rights Reserved.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-neutral-500">Robertganj Rd, Belahra Mod, Mirzapur - 231001</span>
+            <a
+              href={RESORT_INFO.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-neutral-500 hover:text-amber-400 transition-colors"
+            >
+              Robertganj Rd, Belahra Mod, Mirzapur - 231001
+            </a>
             <span aria-hidden="true">·</span>
-            <a href={`tel:${RESORT_INFO.phones[0]}`} className="hover:text-amber-400 transition-colors">
+            <a href={`tel:${RESORT_INFO.phones[0]}`} className="hover:text-amber-400 transition-colors tabular-nums">
               Front Desk: {RESORT_INFO.phones[0]}
             </a>
           </div>

@@ -1,6 +1,20 @@
 import React, { useState } from 'react';
 import { RESORT_INFO } from '../data/resortData';
-import { MapPin, Phone, Mail, Clock, MessageCircle, Send, CheckCircle2, Sparkles } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  MessageCircle,
+  Send,
+  CheckCircle2,
+  Sparkles,
+  ExternalLink,
+  Navigation,
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+
+const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const ContactLocationSection: React.FC = () => {
   const [name, setName] = useState('');
@@ -19,7 +33,7 @@ export const ContactLocationSection: React.FC = () => {
       const res = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, email, purpose, message })
+        body: JSON.stringify({ name, phone, email, purpose, message }),
       });
       const data = await res.json();
       setSubmissionRef(data.bookingRef || 'VSR-' + Math.floor(100000 + Math.random() * 900000));
@@ -37,7 +51,7 @@ export const ContactLocationSection: React.FC = () => {
   return (
     <section id="contact" className="py-14 sm:py-20 lg:py-24 bg-white text-neutral-900 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="max-w-2xl mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-600 uppercase tracking-widest mb-2">
@@ -54,13 +68,13 @@ export const ContactLocationSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          {/* Left Column: Direct Coordinates & Map */}
+
+          {/* Left Column: Direct Coordinates, Transit & Verified Google Map */}
           <div className="lg:col-span-5 space-y-6">
-            
+
             {/* Contact Details Card in Grey */}
             <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-6 sm:p-7 space-y-5">
-              
+
               {/* Address */}
               <div className="flex items-start gap-3.5">
                 <div className="p-2.5 rounded-lg bg-white border border-neutral-200 text-neutral-950 shrink-0 mt-0.5 shadow-xs">
@@ -72,7 +86,7 @@ export const ContactLocationSection: React.FC = () => {
                     {RESORT_INFO.address.street}, {RESORT_INFO.address.city}, {RESORT_INFO.address.state} - {RESORT_INFO.address.pincode}
                   </p>
                   <p className="text-[11px] text-amber-800 font-semibold mt-1">
-                    Landmark: Right next to BHU Rajiv Gandhi South Campus Barkachha
+                    Landmark: Near BHU Rajiv Gandhi South Campus Barkachha
                   </p>
                 </div>
               </div>
@@ -84,7 +98,7 @@ export const ContactLocationSection: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-neutral-950">Telephone Support (24/7)</h4>
-                  <div className="flex flex-col gap-0.5 mt-1 text-xs text-neutral-700 font-medium">
+                  <div className="flex flex-col gap-0.5 mt-1 text-xs text-neutral-700 font-medium tabular-nums">
                     <a href={`tel:${RESORT_INFO.phones[0]}`} className="hover:text-neutral-950 transition-colors">
                       {RESORT_INFO.phones[0]} (Primary Front Office)
                     </a>
@@ -118,18 +132,42 @@ export const ContactLocationSection: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-neutral-950">Operational Hours</h4>
-                  <p className="text-xs text-neutral-700 mt-1">
-                    Check-in: <strong className="text-neutral-950">12:00 PM</strong> · Check-out: <strong className="text-neutral-950">11:00 AM</strong>
+                  <p className="text-xs text-neutral-700 mt-1 tabular-nums">
+                    Check-in: <strong className="text-neutral-950">12:00 PM – 1:00 PM</strong> · Check-out: <strong className="text-neutral-950">11:00 AM</strong>
                   </p>
-                  <p className="text-[11px] text-neutral-500 mt-0.5">
-                    Restaurant: 7:00 AM – 11:00 PM | Concierge: 24/7
+                  <p className="text-[11px] text-neutral-500 mt-0.5 tabular-nums">
+                    Restaurant: {RESORT_INFO.timing.restaurant} | Concierge: 24/7
                   </p>
                 </div>
               </div>
 
+              {/* Quick Transit Reference */}
+              <div className="pt-3 border-t border-neutral-200">
+                <span className="text-[11px] font-bold text-neutral-700 uppercase tracking-wider block mb-2">
+                  Verified Transit Distances
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {RESORT_INFO.transitDistances.map((item) => (
+                    <div
+                      key={item.label}
+                      className="bg-white border border-neutral-200 rounded-lg px-2.5 py-2"
+                    >
+                      <span className="text-[11px] font-semibold text-neutral-900 block truncate">
+                        {item.label}
+                      </span>
+                      <span className="text-[11px] text-neutral-600 font-mono tabular-nums">
+                        {item.distance} · {item.time}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               {/* WhatsApp Quick Trigger */}
-              <div className="pt-2">
-                <a
+              <div className="pt-1">
+                <motion.a
+                  whileHover={{ scale: 1.015 }}
+                  whileTap={{ scale: 0.985 }}
                   href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -137,22 +175,37 @@ export const ContactLocationSection: React.FC = () => {
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Start WhatsApp Conversation</span>
-                </a>
+                </motion.a>
               </div>
 
             </div>
 
-            {/* Embedded Location Map Preview */}
-            <div className="rounded-2xl overflow-hidden border border-neutral-200 h-52 relative bg-neutral-100">
-              <iframe
-                title="Resort Location Map"
-                src="https://maps.google.com/maps?q=Belahra+Mod+Mirzapur+BHU+South+Campus&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                className="w-full h-full border-0 contrast-105 opacity-90 hover:opacity-100 transition-all"
-                loading="lazy"
-              />
-              <div className="absolute bottom-2 left-2 bg-white/95 border border-neutral-200 text-[10px] text-neutral-800 font-semibold px-2.5 py-1 rounded shadow-xs">
-                📍 Mirzapur - Robertganj Hwy
+            {/* Embedded Verified Google Location Map Preview */}
+            <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-100 shadow-xs">
+              <div className="h-56 relative">
+                <iframe
+                  title="The Vindhya Sarthak Resort Location Map"
+                  src={RESORT_INFO.address.googleMapsEmbedUrl}
+                  className="w-full h-full border-0 contrast-105 opacity-95 hover:opacity-100 transition-opacity"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <div className="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-xs border border-neutral-200 text-[10px] text-neutral-800 font-semibold px-2.5 py-1 rounded-md shadow-xs tabular-nums">
+                  {RESORT_INFO.address.coordinates.lat.toFixed(4)}° N, {RESORT_INFO.address.coordinates.lng.toFixed(4)}° E · Belahra Mod
+                </div>
               </div>
+              <a
+                href={RESORT_INFO.address.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full px-4 py-2.5 bg-white hover:bg-neutral-50 border-t border-neutral-200 text-xs font-bold text-neutral-950 flex items-center justify-between transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Navigation className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Open in Google Maps & Get Directions</span>
+                </span>
+                <ExternalLink className="w-3.5 h-3.5 text-neutral-500" />
+              </a>
             </div>
 
           </div>
@@ -171,118 +224,143 @@ export const ContactLocationSection: React.FC = () => {
               </p>
             </div>
 
-            {submissionRef ? (
-              <div className="p-6 bg-white border border-emerald-300 rounded-xl space-y-3 animate-in fade-in shadow-xs">
-                <div className="flex items-center gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-                  <div>
-                    <h4 className="text-base font-bold text-neutral-950">Inquiry Successfully Transmitted!</h4>
-                    <p className="text-xs text-emerald-700 font-mono mt-0.5 font-bold">
-                      Reference Code: <strong className="text-neutral-950">{submissionRef}</strong>
-                    </p>
-                  </div>
-                </div>
-                <p className="text-xs text-neutral-600 leading-relaxed">
-                  Thank you for connecting with The Vindhyasarthak Resort & Banquet. A senior reservation officer will contact your phone or WhatsApp shortly.
-                </p>
-                <button
-                  onClick={() => setSubmissionRef(null)}
-                  className="px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-xs font-semibold text-white rounded-lg transition-colors cursor-pointer"
+            <AnimatePresence mode="wait">
+              {submissionRef ? (
+                <motion.div
+                  key="submitted"
+                  initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                  transition={{ duration: 0.3, ease: LUXURY_EASE }}
+                  className="p-6 bg-white border border-emerald-300 rounded-xl space-y-3 shadow-xs"
                 >
-                  Submit Another Inquiry
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs font-semibold text-neutral-700 block mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Rajesh Kumar"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
-                    />
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+                    <div>
+                      <h4 className="text-base font-bold text-neutral-950">Inquiry Successfully Transmitted!</h4>
+                      <p className="text-xs text-emerald-700 font-mono mt-0.5 font-bold tabular-nums">
+                        Reference Code: <strong className="text-neutral-950">{submissionRef}</strong>
+                      </p>
+                    </div>
                   </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-neutral-700 block mb-1">
-                      Phone / WhatsApp Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="+91 98765 43210"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-xs font-semibold text-neutral-700 block mb-1">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      placeholder="name@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-neutral-700 block mb-1">
-                      Inquiry Category
-                    </label>
-                    <select
-                      value={purpose}
-                      onChange={(e) => setPurpose(e.target.value)}
-                      className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors font-medium"
-                    >
-                      <option>Room Booking Inquiry</option>
-                      <option>Wedding & Banquet Lawn Booking</option>
-                      <option>Corporate Retreat & Conference</option>
-                      <option>Vindhyachal Pilgrimage & Cab Booking</option>
-                      <option>Restaurant Table & Catering Query</option>
-                      <option>General Feedback / Other</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="text-xs font-semibold text-neutral-700 block mb-1">
-                    Your Specific Requirements or Questions *
-                  </label>
-                  <textarea
-                    required
-                    rows={4}
-                    placeholder="Tell us your desired dates, number of rooms, guest count, or any special requests..."
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-3 px-6 bg-neutral-950 hover:bg-neutral-800 active:bg-black disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  <p className="text-xs text-neutral-600 leading-relaxed">
+                    Thank you for connecting with The Vindhyasarthak Resort & Banquet. A senior reservation officer will contact your phone or WhatsApp shortly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubmissionRef(null)}
+                    className="px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-xs font-semibold text-white rounded-lg transition-colors cursor-pointer"
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  onSubmit={handleSubmit}
+                  className="space-y-4"
                 >
-                  <Send className="w-4 h-4 text-amber-400" />
-                  <span>{isSubmitting ? 'Transmitting Query...' : 'Send Message To Front Desk'}</span>
-                </button>
 
-              </form>
-            )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="contact-name" className="text-xs font-semibold text-neutral-700 block mb-1">
+                        Full Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        placeholder="e.g. Rajesh Kumar"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-phone" className="text-xs font-semibold text-neutral-700 block mb-1">
+                        Phone / WhatsApp Number *
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="contact-email" className="text-xs font-semibold text-neutral-700 block mb-1">
+                        Email Address
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        placeholder="name@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-purpose" className="text-xs font-semibold text-neutral-700 block mb-1">
+                        Inquiry Category
+                      </label>
+                      <select
+                        id="contact-purpose"
+                        value={purpose}
+                        onChange={(e) => setPurpose(e.target.value)}
+                        className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors font-medium"
+                      >
+                        <option>Room Booking Inquiry</option>
+                        <option>Wedding & Banquet Lawn Booking</option>
+                        <option>Corporate Retreat & Conference</option>
+                        <option>Vindhyachal Pilgrimage & Cab Booking</option>
+                        <option>Restaurant Table & Catering Query</option>
+                        <option>General Feedback / Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-message" className="text-xs font-semibold text-neutral-700 block mb-1">
+                      Your Specific Requirements or Questions *
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      required
+                      rows={4}
+                      placeholder="Tell us your desired dates, number of rooms, guest count, or any special requests..."
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      className="w-full bg-white border border-neutral-300 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 transition-colors placeholder:text-neutral-400"
+                    />
+                  </div>
+
+                  <motion.button
+                    type="submit"
+                    disabled={isSubmitting}
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.99 }}
+                    className="w-full py-3 px-6 bg-neutral-950 hover:bg-neutral-800 active:bg-black disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Send className="w-4 h-4 text-amber-400" />
+                    <span>{isSubmitting ? 'Transmitting Query...' : 'Send Message To Front Desk'}</span>
+                  </motion.button>
+
+                </motion.form>
+              )}
+            </AnimatePresence>
 
           </div>
 

@@ -8,12 +8,13 @@ interface HeroSectionProps {
   currency: 'INR' | 'USD';
 }
 
+const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currency }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
 
-  // Quick search state
   const today = new Date().toISOString().split('T')[0];
   const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
   const [checkIn, setCheckIn] = useState(today);
@@ -37,19 +38,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
     onOpenBooking(selectedRoom, { checkIn, checkOut, guests });
   };
 
-  // Subtle parallax scrolling effect: background translates gently at 22% offset on scroll
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start start', 'end start']
+    offset: ['start start', 'end start'],
   });
 
   const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
-  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.10]);
+  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
 
   return (
     <div ref={sectionRef} className="relative bg-neutral-950 text-white overflow-hidden">
       
-      {/* Background Cinematic Video & Image with Refined Parallax Depth */}
+      {/* Background Cinematic Video with Refined Parallax Depth */}
       <motion.div
         style={{
           y: backgroundY,
@@ -74,91 +74,133 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
           />
         </video>
 
-        {/* Elegant Black-to-transparent scrim ensuring crystal readability without murkiness */}
+        {/* Measured Contrast Scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-black/45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/80 via-neutral-950/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/85 via-neutral-950/45 to-transparent" />
       </motion.div>
 
       {/* Floating Video Playback Control */}
       <div className="absolute top-6 right-6 z-20 flex items-center">
-        <button
+        <motion.button
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.94 }}
           onClick={togglePlay}
-          className="p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-all hover:scale-105 cursor-pointer shadow-lg"
+          className="p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-colors cursor-pointer shadow-lg"
           aria-label={isPlaying ? 'Pause video' : 'Play video'}
           title={isPlaying ? 'Pause Video' : 'Play Video'}
         >
           {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-white" />}
-        </button>
+        </motion.button>
       </div>
 
       {/* Hero Content Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-16 lg:pt-20 pb-8 sm:pb-14 flex flex-col justify-center min-h-[72vh] sm:min-h-[82vh]">
         
-        {/* Main Headline & Narrative with Subtle Entrance */}
+        {/* Staggered Editorial Entrance */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: 0.08,
+              },
+            },
+          }}
           className="max-w-3xl space-y-4 sm:space-y-5"
         >
-          
           {/* Subtle Editorial Kicker */}
-          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-amber-400">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 14 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: LUXURY_EASE } },
+            }}
+            className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-amber-400"
+          >
             <span className="w-5 sm:w-6 h-px bg-amber-400" />
             <span className="text-[11px] sm:text-xs">Mirzapur's Premier Luxury Retreat & Banquets</span>
-          </div>
+          </motion.div>
 
           {/* Headline in Playfair Display */}
-          <h1 className="text-2xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.18] sm:leading-[1.12] text-balance">
+          <motion.h1
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: LUXURY_EASE } },
+            }}
+            className="text-2xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.18] sm:leading-[1.12] text-balance"
+          >
             Away From Monotonous Life,{' '}
             <span className="font-serif italic text-amber-400 font-normal">
               Relax Your Mind.
             </span>
-          </h1>
+          </motion.h1>
 
           {/* Clean Subtitle */}
-          <p className="text-sm sm:text-lg text-neutral-200 leading-relaxed max-w-2xl text-pretty font-light">
+          <motion.p
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: LUXURY_EASE } },
+            }}
+            className="text-sm sm:text-lg text-neutral-200 leading-relaxed max-w-2xl text-pretty font-light"
+          >
             Nestled at the tranquil foothills of the Vindhyas near BHU South Campus. 
-            Experience grand 1,500+ guest wedding lawns, azure mountain-view pools, 
-            authentic Awadhi clay-pot dining, and restful luxury suites.
-          </p>
+            Experience grand 1,500+ guest wedding lawns, 500+ AC royal banquet halls, 
+            signature Baati Chokha & Desi dining, and 22 restful luxury rooms.
+          </motion.p>
 
-          {/* Action CTAs: Stacked full-width on mobile for effortless tapping */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 pt-2">
-            <button
+          {/* Action CTAs */}
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: LUXURY_EASE } },
+            }}
+            className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 pt-2"
+          >
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => onOpenBooking()}
-              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-950 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 rounded-lg shadow-lg shadow-amber-500/20 transition-all duration-200 cursor-pointer whitespace-nowrap min-h-[44px]"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-950 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 rounded-lg shadow-lg shadow-amber-500/20 transition-colors duration-200 cursor-pointer whitespace-nowrap min-h-[44px]"
             >
               <span>Explore & Book Stay</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </motion.button>
 
-            <a
+            <motion.a
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href="#banquets"
-              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg backdrop-blur-md transition-all whitespace-nowrap min-h-[44px]"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-white hover:text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg backdrop-blur-md transition-colors whitespace-nowrap min-h-[44px]"
             >
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span>Weddings & Grand Banquets</span>
-            </a>
+            </motion.a>
 
             <a
               href="#gallery"
-              className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 text-xs sm:text-sm text-neutral-300 hover:text-white py-2 sm:px-3 transition-colors whitespace-nowrap"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 text-xs sm:text-sm text-neutral-300 hover:text-white py-2 sm:px-3 transition-colors whitespace-nowrap group"
             >
               <span>View Gallery</span>
-              <span className="text-xs text-amber-400">→</span>
+              <span className="text-xs text-amber-400 transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
-          </div>
+          </motion.div>
 
           {/* Trust strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15 text-xs text-neutral-300">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: LUXURY_EASE } },
+            }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15 text-xs text-neutral-300"
+          >
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>4.8★ Luxury Resort</span>
+              <span>4.8★ Rated Retreat</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>20m to Vindhyachal Dham</span>
+              <span>25m to Vindhyachal Dham</span>
             </div>
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-amber-400 shrink-0" />
@@ -166,17 +208,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
             </div>
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Desi & Global Cuisine</span>
+              <span>Baati Chokha & Global</span>
             </div>
-          </div>
-
+          </motion.div>
         </motion.div>
 
-        {/* Embedded High-Converting Quick Booking Engine (Clean White & Grey Card) */}
+        {/* Embedded High-Converting Quick Booking Engine */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, delay: 0.28, ease: LUXURY_EASE }}
           className="mt-10 w-full"
         >
           <form
@@ -195,7 +236,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
               
-              {/* Check-In */}
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-semibold text-neutral-700">Check-In Date</label>
                 <input
@@ -208,7 +248,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
                 />
               </div>
 
-              {/* Check-Out */}
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-semibold text-neutral-700">Check-Out Date</label>
                 <input
@@ -221,7 +260,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
                 />
               </div>
 
-              {/* Room Category */}
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-semibold text-neutral-700">Room Category</label>
                 <select
@@ -237,7 +275,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
                 </select>
               </div>
 
-              {/* Guests */}
               <div className="flex flex-col gap-1">
                 <label className="text-xs font-semibold text-neutral-700">Occupancy</label>
                 <select
@@ -252,15 +289,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
                 </select>
               </div>
 
-              {/* Submit Button */}
               <div>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full py-2.5 px-4 bg-neutral-950 hover:bg-neutral-800 active:bg-black text-white font-semibold text-xs sm:text-sm rounded-lg shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer h-[42px]"
+                  className="w-full py-2.5 px-4 bg-neutral-950 hover:bg-neutral-800 active:bg-black text-white font-semibold text-xs sm:text-sm rounded-lg shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer h-[42px]"
                 >
                   <span>Check Rates & Book</span>
                   <ArrowRight className="w-4 h-4 text-amber-400" />
-                </button>
+                </motion.button>
               </div>
 
             </div>

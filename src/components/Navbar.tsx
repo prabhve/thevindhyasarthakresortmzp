@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { RESORT_INFO } from '../data/resortData';
-import { Phone, MessageCircle, Menu, X, Calendar } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Calendar, MapPin } from 'lucide-react';
 
 interface NavbarProps {
   onOpenBooking: (roomId?: string) => void;
@@ -20,7 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -36,15 +37,21 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      {/* Top Micro Announcement Bar (Clean Dark Charcoal/Black contrast) */}
+      {/* Top Micro Announcement Bar */}
       <div className="bg-neutral-950 border-b border-neutral-800 text-xs text-neutral-300 py-1.5 sm:py-2 px-3 sm:px-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap min-w-0">
-            <span className="flex items-center gap-1 text-neutral-200 text-[11px] sm:text-xs min-w-0">
-              <span className="text-amber-400 font-semibold shrink-0">📍</span>
+            <a
+              href={RESORT_INFO.address.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-neutral-200 hover:text-amber-400 transition-colors text-[11px] sm:text-xs min-w-0"
+              title="View on Google Maps"
+            >
+              <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
               <span className="truncate">Mirzapur · Near BHU South Campus Barkachha</span>
-            </span>
-            <span className="hidden sm:inline text-neutral-700">|</span>
+            </a>
+            <span className="hidden sm:inline text-neutral-700" aria-hidden="true">·</span>
             <a
               href={`tel:${RESORT_INFO.phones[0]}`}
               className="hidden sm:inline-flex items-center gap-1 text-neutral-300 hover:text-white transition-colors shrink-0"
@@ -57,27 +64,28 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={onToggleCurrency}
-              className="text-[11px] text-neutral-300 hover:text-amber-400 font-mono transition-colors cursor-pointer py-0.5 px-2 rounded bg-neutral-900 border border-neutral-800 hover:border-neutral-700"
+              className="text-[11px] text-neutral-300 hover:text-amber-400 font-mono transition-colors cursor-pointer py-0.5 px-2 rounded bg-neutral-900 border border-neutral-800 hover:border-neutral-700 whitespace-nowrap"
               title="Switch INR / USD"
             >
-              <span className="text-neutral-400">Currency: </span><span className="text-amber-400 font-bold">{currency}</span>
+              <span className="text-neutral-400">Currency: </span>
+              <span className="text-amber-400 font-bold">{currency}</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar (Clean White Background with Hairline Grey Border & Black Text) */}
+      {/* Main Navigation Bar */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-md shadow-neutral-900/5 border-b border-neutral-200 py-3'
-            : 'bg-white border-b border-neutral-200/90 py-3.5'
+            ? 'bg-white/95 backdrop-blur-md shadow-md shadow-neutral-900/5 border-b border-neutral-200 py-2.5'
+            : 'bg-white border-b border-neutral-200/90 py-3'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
             
-            {/* Zone 1: Pure Brand Logo (No redundant text) */}
+            {/* Zone 1: Pure Brand Logo */}
             <a
               href="#"
               className="flex items-center shrink-0 group focus:outline-none py-0.5"
@@ -86,11 +94,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img
                 src={RESORT_INFO.media.logo}
                 alt="The Vindhyasarthak Resort Hotel & Banquet"
-                className="h-11 sm:h-13 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
+                className="h-11 sm:h-13 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </a>
 
-            {/* Zone 2: Navigation Links (Clean Editorial Black/Grey Links) */}
+            {/* Zone 2: Navigation Links */}
             <nav className="hidden xl:flex items-center gap-6 2xl:gap-8 text-sm font-medium text-neutral-700">
               {navLinks.map((link) => (
                 <a
@@ -99,14 +107,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="hover:text-neutral-950 transition-colors whitespace-nowrap py-1 relative group"
                 >
                   {link.label}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-neutral-950 transition-all duration-200 group-hover:w-full" />
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-neutral-950 transition-all duration-300 ease-out group-hover:w-full" />
                 </a>
               ))}
             </nav>
 
-            {/* Zone 3: Primary Actions (Guaranteed No Right Side Clipping) */}
+            {/* Zone 3: Primary Actions */}
             <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-              {/* WhatsApp Quick Link */}
               <a
                 href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
                 target="_blank"
@@ -118,20 +125,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>WhatsApp</span>
               </a>
 
-              {/* Primary Book CTA */}
-              <button
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => onOpenBooking()}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-neutral-950 hover:bg-neutral-800 active:bg-black rounded-lg shadow-sm transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-neutral-950 hover:bg-neutral-800 active:bg-black rounded-lg shadow-sm transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Calendar className="w-3.5 h-3.5 text-amber-400" />
                 <span>Book Stay</span>
-              </button>
+              </motion.button>
 
-              {/* Mobile menu trigger */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden p-2 text-neutral-700 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 rounded-lg focus:outline-none cursor-pointer"
+                className="xl:hidden p-2 text-neutral-700 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 rounded-lg focus:outline-none cursor-pointer transition-colors"
                 aria-label="Toggle menu"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -140,53 +148,63 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="xl:hidden bg-white border-b border-neutral-200 px-4 pt-3 pb-6 space-y-3 shadow-xl animate-in slide-in-from-top duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-neutral-100 text-xs">
-              <span className="text-neutral-500 font-medium">Front Desk 24/7 Available</span>
-              <button
-                onClick={onToggleCurrency}
-                className="py-1.5 px-3 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-neutral-800 text-center font-mono font-medium transition-colors"
-              >
-                Currency: <span className="text-neutral-950 font-bold">{currency}</span>
-              </button>
-            </div>
+        {/* Animated Mobile Navigation Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="xl:hidden bg-white border-b border-neutral-200 overflow-hidden shadow-xl"
+            >
+              <div className="px-4 pt-3 pb-6 space-y-3">
+                <div className="flex items-center justify-between pb-3 border-b border-neutral-100 text-xs">
+                  <span className="text-neutral-500 font-medium">Front Desk 24/7 Available</span>
+                  <button
+                    onClick={onToggleCurrency}
+                    className="py-1.5 px-3 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-neutral-800 text-center font-mono font-medium transition-colors cursor-pointer"
+                  >
+                    Currency: <span className="text-neutral-950 font-bold">{currency}</span>
+                  </button>
+                </div>
 
-            <div className="flex flex-col space-y-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2.5 rounded-lg text-sm font-semibold text-neutral-800 hover:bg-neutral-100 hover:text-neutral-950 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
+                <div className="flex flex-col space-y-1">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="px-3 py-2.5 rounded-lg text-sm font-semibold text-neutral-800 hover:bg-neutral-100 hover:text-neutral-950 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
 
-            <div className="pt-3 border-t border-neutral-100 flex flex-col gap-2">
-              <a
-                href={`tel:${RESORT_INFO.phones[0]}`}
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-medium bg-neutral-100 text-neutral-900 border border-neutral-200 hover:bg-neutral-200"
-              >
-                <Phone className="w-4 h-4 text-amber-600" />
-                <span>Call {RESORT_INFO.phones[0]}</span>
-              </a>
+                <div className="pt-3 border-t border-neutral-100 flex flex-col gap-2">
+                  <a
+                    href={`tel:${RESORT_INFO.phones[0]}`}
+                    className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-medium bg-neutral-100 text-neutral-900 border border-neutral-200 hover:bg-neutral-200"
+                  >
+                    <Phone className="w-4 h-4 text-amber-600" />
+                    <span>Call {RESORT_INFO.phones[0]}</span>
+                  </a>
 
-              <a
-                href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Instant WhatsApp Booking</span>
-              </a>
-            </div>
-          </div>
-        )}
+                  <a
+                    href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Instant WhatsApp Booking</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );
