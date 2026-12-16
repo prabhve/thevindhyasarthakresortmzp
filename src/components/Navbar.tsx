@@ -78,12 +78,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-md shadow-neutral-900/5 border-b border-neutral-200 py-2.5'
-            : 'bg-white border-b border-neutral-200/90 py-3'
+            ? 'bg-white/95 backdrop-blur-md shadow-md shadow-neutral-900/5 border-b border-neutral-200 py-2 sm:py-2.5'
+            : 'bg-white border-b border-neutral-200/90 py-2 sm:py-3'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
             
             {/* Zone 1: Pure Brand Logo */}
             <a
@@ -94,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img
                 src={RESORT_INFO.media.logo}
                 alt="The Vindhyasarthak Resort Hotel & Banquet"
-                className="h-11 sm:h-13 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </a>
 
@@ -113,12 +113,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
 
             {/* Zone 3: Primary Actions */}
-            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <a
                 href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
                 title="Direct WhatsApp Reservation"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
@@ -129,15 +129,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => onOpenBooking()}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-neutral-950 hover:bg-neutral-800 active:bg-black rounded-lg shadow-sm transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-white bg-neutral-950 hover:bg-neutral-800 active:bg-black rounded-lg shadow-sm transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-[42px]"
               >
-                <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span>Book Stay</span>
               </motion.button>
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden p-2 text-neutral-700 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 rounded-lg focus:outline-none cursor-pointer transition-colors"
+                className="xl:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-700 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 rounded-lg focus:outline-none cursor-pointer transition-colors"
                 aria-label="Toggle menu"
                 aria-expanded={mobileMenuOpen}
               >
@@ -156,14 +156,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="xl:hidden bg-white border-b border-neutral-200 overflow-hidden shadow-xl"
+              className="xl:hidden bg-white border-b border-neutral-200 overflow-y-auto max-h-[calc(100dvh-4rem)] shadow-xl"
             >
               <div className="px-4 pt-3 pb-6 space-y-3">
                 <div className="flex items-center justify-between pb-3 border-b border-neutral-100 text-xs">
                   <span className="text-neutral-500 font-medium">Front Desk 24/7 Available</span>
                   <button
                     onClick={onToggleCurrency}
-                    className="py-1.5 px-3 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-neutral-800 text-center font-mono font-medium transition-colors cursor-pointer"
+                    className="min-h-[36px] px-3 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-neutral-800 text-center font-mono font-medium transition-colors cursor-pointer"
                   >
                     Currency: <span className="text-neutral-950 font-bold">{currency}</span>
                   </button>
@@ -175,17 +175,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                       key={link.label}
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="px-3 py-2.5 rounded-lg text-sm font-semibold text-neutral-800 hover:bg-neutral-100 hover:text-neutral-950 transition-colors"
+                      className="px-3 min-h-[44px] flex items-center rounded-lg text-sm font-semibold text-neutral-800 hover:bg-neutral-100 hover:text-neutral-950 transition-colors"
                     >
                       {link.label}
                     </a>
                   ))}
                 </div>
 
-                <div className="pt-3 border-t border-neutral-100 flex flex-col gap-2">
+                <div className="pt-3 border-t border-neutral-100 flex flex-col gap-2.5">
                   <a
                     href={`tel:${RESORT_INFO.phones[0]}`}
-                    className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-medium bg-neutral-100 text-neutral-900 border border-neutral-200 hover:bg-neutral-200"
+                    className="flex items-center justify-center gap-2 w-full min-h-[44px] py-2.5 px-4 rounded-lg text-sm font-medium bg-neutral-100 text-neutral-900 border border-neutral-200 hover:bg-neutral-200"
                   >
                     <Phone className="w-4 h-4 text-amber-600" />
                     <span>Call {RESORT_INFO.phones[0]}</span>
@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
+                    className="flex items-center justify-center gap-2 w-full min-h-[44px] py-2.5 px-4 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Instant WhatsApp Booking</span>

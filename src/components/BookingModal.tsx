@@ -152,7 +152,7 @@ Please confirm room availability and payment instructions.`;
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/70 backdrop-blur-sm"
         >
           <motion.div
             key="booking-dialog"
@@ -164,14 +164,14 @@ Please confirm room availability and payment instructions.`;
             exit={{ opacity: 0, scale: 0.96, y: 18 }}
             transition={{ duration: 0.32, ease: LUXURY_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white text-neutral-900 border border-neutral-200 rounded-2xl shadow-2xl p-5 sm:p-8"
+            className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto bg-white text-neutral-900 border border-neutral-200 rounded-2xl shadow-2xl p-4 sm:p-8"
           >
 
             {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 p-2 text-neutral-500 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 rounded-full border border-neutral-200 transition-colors z-20 cursor-pointer"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-500 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 rounded-full border border-neutral-200 transition-colors z-20 cursor-pointer"
               aria-label="Close booking modal"
             >
               <X className="w-5 h-5" />
@@ -227,7 +227,7 @@ Please confirm room availability and payment instructions.`;
                       href={whatsappReserveHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors"
+                      className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Send To Front Desk on WhatsApp</span>
@@ -236,7 +236,7 @@ Please confirm room availability and payment instructions.`;
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="w-full sm:w-auto px-5 py-3 bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-800 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                      className="w-full sm:w-auto min-h-[44px] px-5 py-3 bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-800 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
                     >
                       <Printer className="w-4 h-4 text-neutral-700" />
                       <span>Print Voucher</span>
@@ -245,7 +245,7 @@ Please confirm room availability and payment instructions.`;
                     <button
                       type="button"
                       onClick={onClose}
-                      className="w-full sm:w-auto px-5 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition-colors"
+                      className="w-full sm:w-auto min-h-[44px] px-5 py-3 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition-colors"
                     >
                       Done
                     </button>
@@ -315,7 +315,7 @@ Please confirm room availability and payment instructions.`;
                   </div>
 
                   {/* Dates & Occupancy Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 p-4 bg-neutral-50 border border-neutral-200 rounded-xl">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 p-3.5 sm:p-4 bg-neutral-50 border border-neutral-200 rounded-xl">
                     <div>
                       <label htmlFor="modal-checkin" className="text-xs text-neutral-700 font-semibold block mb-1">Check-In</label>
                       <input
@@ -324,7 +324,7 @@ Please confirm room availability and payment instructions.`;
                         value={checkIn}
                         min={today}
                         onChange={(e) => handleCheckInChange(e.target.value)}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-950 tabular-nums"
+                        className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 tabular-nums"
                         required
                       />
                     </div>
@@ -337,7 +337,7 @@ Please confirm room availability and payment instructions.`;
                         value={checkOut}
                         min={checkIn || today}
                         onChange={(e) => setCheckOut(e.target.value)}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-950 tabular-nums"
+                        className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950 tabular-nums"
                         required
                       />
                     </div>
@@ -348,7 +348,7 @@ Please confirm room availability and payment instructions.`;
                         id="modal-rooms"
                         value={roomsCount}
                         onChange={(e) => setRoomsCount(Number(e.target.value))}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-950"
+                        className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
                       >
                         <option value={1}>1 Room</option>
                         <option value={2}>2 Rooms</option>
@@ -364,7 +364,7 @@ Please confirm room availability and payment instructions.`;
                           aria-label="Adults"
                           value={adults}
                           onChange={(e) => setAdults(Number(e.target.value))}
-                          className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-950"
+                          className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-2 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
                         >
                           <option value={1}>1 Adult</option>
                           <option value={2}>2 Adults</option>
@@ -376,7 +376,7 @@ Please confirm room availability and payment instructions.`;
                           aria-label="Children"
                           value={children}
                           onChange={(e) => setChildren(Number(e.target.value))}
-                          className="w-full bg-white border border-neutral-300 rounded-lg px-2 py-2 text-xs text-neutral-900 focus:outline-none focus:border-neutral-950"
+                          className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-2 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
                         >
                           <option value={0}>0 Kids</option>
                           <option value={1}>1 Kid</option>
@@ -391,11 +391,11 @@ Please confirm room availability and payment instructions.`;
                     <span className="text-xs font-bold text-neutral-800 uppercase tracking-wider block">
                       Enhance Your Experience (Optional)
                     </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <label className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer transition-colors ${
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                      <label className={`min-h-[48px] p-3 rounded-lg border flex items-center justify-between cursor-pointer transition-colors ${
                         addonPickup ? 'bg-amber-50 border-amber-300' : 'bg-white border-neutral-200 hover:border-neutral-300'
                       }`}>
-                        <div className="text-xs">
+                        <div className="text-xs pr-2">
                           <span className="font-bold text-neutral-950 block">Station / Airport Cab</span>
                           <span className="text-neutral-500 text-[11px]">Mirzapur / Varanasi pickup</span>
                         </div>
@@ -403,14 +403,14 @@ Please confirm room availability and payment instructions.`;
                           type="checkbox"
                           checked={addonPickup}
                           onChange={(e) => setAddonPickup(e.target.checked)}
-                          className="w-4 h-4 accent-neutral-950"
+                          className="w-4 h-4 accent-neutral-950 shrink-0"
                         />
                       </label>
 
-                      <label className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer transition-colors ${
+                      <label className={`min-h-[48px] p-3 rounded-lg border flex items-center justify-between cursor-pointer transition-colors ${
                         addonDinner ? 'bg-amber-50 border-amber-300' : 'bg-white border-neutral-200 hover:border-neutral-300'
                       }`}>
-                        <div className="text-xs">
+                        <div className="text-xs pr-2">
                           <span className="font-bold text-neutral-950 block">Candlelight Dinner</span>
                           <span className="text-neutral-500 text-[11px]">Poolside 4-course meal</span>
                         </div>
@@ -418,14 +418,14 @@ Please confirm room availability and payment instructions.`;
                           type="checkbox"
                           checked={addonDinner}
                           onChange={(e) => setAddonDinner(e.target.checked)}
-                          className="w-4 h-4 accent-neutral-950"
+                          className="w-4 h-4 accent-neutral-950 shrink-0"
                         />
                       </label>
 
-                      <label className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer transition-colors ${
+                      <label className={`min-h-[48px] p-3 rounded-lg border flex items-center justify-between cursor-pointer transition-colors ${
                         addonTour ? 'bg-amber-50 border-amber-300' : 'bg-white border-neutral-200 hover:border-neutral-300'
                       }`}>
-                        <div className="text-xs">
+                        <div className="text-xs pr-2">
                           <span className="font-bold text-neutral-950 block">Vindhyachal & Falls Tour</span>
                           <span className="text-neutral-500 text-[11px]">Chauffeur car for day</span>
                         </div>
@@ -433,7 +433,7 @@ Please confirm room availability and payment instructions.`;
                           type="checkbox"
                           checked={addonTour}
                           onChange={(e) => setAddonTour(e.target.checked)}
-                          className="w-4 h-4 accent-neutral-950"
+                          className="w-4 h-4 accent-neutral-950 shrink-0"
                         />
                       </label>
                     </div>
@@ -450,7 +450,7 @@ Please confirm room availability and payment instructions.`;
                         placeholder="e.g. Suman Sharma"
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
+                        className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
                       />
                     </div>
 
@@ -463,7 +463,7 @@ Please confirm room availability and payment instructions.`;
                         placeholder="+91 98765 43210"
                         value={guestPhone}
                         onChange={(e) => setGuestPhone(e.target.value)}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
+                        className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
                       />
                     </div>
 
@@ -475,7 +475,7 @@ Please confirm room availability and payment instructions.`;
                         placeholder="suman@example.com"
                         value={guestEmail}
                         onChange={(e) => setGuestEmail(e.target.value)}
-                        className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
+                        className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
                       />
                     </div>
                   </div>
@@ -491,7 +491,7 @@ Please confirm room availability and payment instructions.`;
                       placeholder="Early check-in, extra bed, Jain/pure veg meal preferences, or BHU conference dates..."
                       value={specialRequests}
                       onChange={(e) => setSpecialRequests(e.target.value)}
-                      className="w-full bg-white border border-neutral-300 rounded-lg px-3 py-2 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
+                      className="w-full min-h-[44px] bg-white border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-950"
                     />
                   </div>
 

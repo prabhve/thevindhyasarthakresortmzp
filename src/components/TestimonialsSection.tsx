@@ -54,12 +54,12 @@ export const TestimonialsSection: React.FC = () => {
                 </div>
 
                 {/* Author footer */}
-                <div className="pt-4 border-t border-neutral-200 flex items-center justify-between gap-2">
+                <div className="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div>
                     <h4 className="text-sm font-bold text-neutral-950">{rev.author}</h4>
                     <p className="text-xs text-neutral-500">{rev.location}</p>
                   </div>
-                  <span className="text-[11px] text-neutral-800 font-semibold bg-white px-2.5 py-1 rounded-md border border-neutral-200 shadow-xs text-right">
+                  <span className="self-start sm:self-auto text-[11px] text-neutral-800 font-semibold bg-white px-2.5 py-1 rounded-md border border-neutral-200 shadow-xs">
                     {rev.occasion}
                   </span>
                 </div>

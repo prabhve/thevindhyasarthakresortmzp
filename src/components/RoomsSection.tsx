@@ -56,7 +56,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
         </div>
 
         {/* Room Cards Grid with Staggered Luxury Entrance */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8" staggerDelay={0.1}>
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8" staggerDelay={0.1}>
           {ROOMS.map((room) => (
             <StaggerItem key={room.id} className="h-full">
               <motion.div
@@ -69,7 +69,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
                 }`}
               >
                 {/* Room Image Container */}
-                <div className="relative h-60 overflow-hidden group bg-neutral-100">
+                <div className="relative h-56 sm:h-60 overflow-hidden group bg-neutral-100">
                   <img
                     src={room.image}
                     alt={room.name}
@@ -87,7 +87,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
 
                   <button
                     onClick={() => handleOpenRoomModal(room)}
-                    className="absolute bottom-3 right-3 p-2 bg-white/90 hover:bg-white text-neutral-900 rounded-lg border border-neutral-200 backdrop-blur-sm text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+                    className="absolute bottom-3 right-3 min-h-[38px] px-3 py-1.5 bg-white/95 hover:bg-white text-neutral-900 rounded-lg border border-neutral-200 backdrop-blur-sm text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                   >
                     <Maximize2 className="w-3.5 h-3.5 text-neutral-700" />
                     <span>Photos ({room.gallery.length})</span>
@@ -95,7 +95,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
                 </div>
 
                 {/* Room Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4 sm:space-y-5">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-neutral-500 mb-2 font-medium">
                       <span className="flex items-center gap-1">
@@ -133,19 +133,19 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
                   </div>
 
                   {/* Price and CTA */}
-                  <div className="pt-4 border-t border-neutral-200 flex items-center justify-between gap-4">
+                  <div className="pt-4 border-t border-neutral-200 flex items-center justify-between gap-3">
                     <div>
                       <span className="text-[10px] text-neutral-500 block uppercase tracking-wider font-semibold">Starting From</span>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-2xl font-bold text-neutral-950 font-mono tabular-nums">{formatPrice(room)}</span>
+                        <span className="text-xl sm:text-2xl font-bold text-neutral-950 font-mono tabular-nums">{formatPrice(room)}</span>
                         <span className="text-xs text-neutral-500">/ night</span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2">
                       <button
                         onClick={() => handleOpenRoomModal(room)}
-                        className="p-2 text-neutral-500 hover:text-neutral-950 hover:bg-neutral-100 rounded-md transition-colors cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-500 hover:text-neutral-950 hover:bg-neutral-100 rounded-lg transition-colors cursor-pointer"
                         title="View Room Specs"
                         aria-label={`View specifications for ${room.name}`}
                       >
@@ -155,7 +155,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
                         whileHover={{ scale: 1.03 }}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => onOpenBooking(room.id)}
-                        className="px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white font-semibold text-xs rounded-lg shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+                        className="min-h-[44px] px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white font-semibold text-xs rounded-lg shadow-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Book Room
                       </motion.button>
@@ -176,7 +176,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
               onClick={() => setSelectedRoomModal(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/70 backdrop-blur-sm"
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -184,25 +184,25 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
                 exit={{ opacity: 0, scale: 0.96, y: 12 }}
                 transition={{ duration: 0.3, ease: LUXURY_EASE }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-neutral-900 border border-neutral-200 rounded-2xl p-6 sm:p-8 shadow-2xl"
+                className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto bg-white text-neutral-900 border border-neutral-200 rounded-2xl p-4 sm:p-8 shadow-2xl"
               >
                 <button
                   onClick={() => setSelectedRoomModal(null)}
-                  className="absolute top-4 right-4 p-2 text-neutral-500 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 rounded-full border border-neutral-200 transition-colors cursor-pointer"
+                  className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-500 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 rounded-full border border-neutral-200 transition-colors cursor-pointer z-10"
                   aria-label="Close dialog"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="space-y-6">
-                  <div>
+                <div className="space-y-5 sm:space-y-6">
+                  <div className="pr-12">
                     <div className="flex items-center gap-2 text-xs text-neutral-500 font-semibold uppercase tracking-wider">
                       <span>The Vindhyasarthak Resort Accommodations</span>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-neutral-950 mt-1">
+                    <h3 className="text-xl sm:text-3xl font-bold text-neutral-950 mt-1">
                       {selectedRoomModal.name}
                     </h3>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-600 mt-2 font-medium">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-600 mt-2 font-medium">
                       <span>{selectedRoomModal.sizeSqFt} sq ft interior</span>
                       <span aria-hidden="true">·</span>
                       <span>Max Occupancy: {selectedRoomModal.occupancy.adults} Adults, {selectedRoomModal.occupancy.children} Child</span>
@@ -213,7 +213,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
 
                   {/* Main Photo Viewer with Smooth Cross-Fade */}
                   <div className="space-y-3">
-                    <div className="relative h-72 sm:h-96 rounded-xl overflow-hidden border border-neutral-200 bg-neutral-100">
+                    <div className="relative h-56 sm:h-80 lg:h-96 rounded-xl overflow-hidden border border-neutral-200 bg-neutral-100">
                       <AnimatePresence mode="wait">
                         <motion.img
                           key={selectedRoomModal.gallery[activeModalImageIndex] || selectedRoomModal.image}

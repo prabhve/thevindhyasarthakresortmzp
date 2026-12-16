@@ -33,6 +33,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
     }
   };
 
+  const handleCheckInChange = (val: string) => {
+    setCheckIn(val);
+    if (val >= checkOut) {
+      const nextDay = new Date(new Date(val).getTime() + 86400000).toISOString().split('T')[0];
+      setCheckOut(nextDay);
+    }
+  };
+
   const handleQuickSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onOpenBooking(selectedRoom, { checkIn, checkOut, guests });
@@ -80,12 +88,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
       </motion.div>
 
       {/* Floating Video Playback Control */}
-      <div className="absolute top-6 right-6 z-20 flex items-center">
+      <div className="absolute top-3 right-3 sm:top-6 sm:right-6 z-20 flex items-center">
         <motion.button
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
           onClick={togglePlay}
-          className="p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-colors cursor-pointer shadow-lg"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-colors cursor-pointer shadow-lg"
           aria-label={isPlaying ? 'Pause video' : 'Play video'}
           title={isPlaying ? 'Pause Video' : 'Play Video'}
         >
@@ -94,7 +102,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
       </div>
 
       {/* Hero Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-16 lg:pt-20 pb-8 sm:pb-14 flex flex-col justify-center min-h-[72vh] sm:min-h-[82vh]">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 lg:pt-20 pb-8 sm:pb-14 flex flex-col justify-center min-h-[72vh] sm:min-h-[82vh]">
         
         {/* Staggered Editorial Entrance */}
         <motion.div
@@ -118,8 +126,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
             }}
             className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-amber-400"
           >
-            <span className="w-5 sm:w-6 h-px bg-amber-400" />
-            <span className="text-[11px] sm:text-xs">Mirzapur's Premier Luxury Retreat & Banquets</span>
+            <span className="w-4 sm:w-6 h-px bg-amber-400 shrink-0" />
+            <span className="text-[10px] sm:text-xs">Mirzapur's Premier Luxury Retreat & Banquets</span>
           </motion.div>
 
           {/* Headline in Playfair Display */}
@@ -128,7 +136,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
               hidden: { opacity: 0, y: 18 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: LUXURY_EASE } },
             }}
-            className="text-2xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.18] sm:leading-[1.12] text-balance"
+            className="text-[28px] sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.18] sm:leading-[1.12] text-balance"
           >
             Away From Monotonous Life,{' '}
             <span className="font-serif italic text-amber-400 font-normal">
@@ -192,7 +200,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
               hidden: { opacity: 0, y: 12 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: LUXURY_EASE } },
             }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15 text-xs text-neutral-300"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-4 border-t border-white/15 text-[11px] sm:text-xs text-neutral-300"
           >
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
@@ -218,16 +226,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.28, ease: LUXURY_EASE }}
-          className="mt-10 w-full"
+          className="mt-8 sm:mt-10 w-full"
         >
           <form
             onSubmit={handleQuickSearchSubmit}
             className="bg-white text-neutral-900 border border-neutral-200 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-black/40"
           >
-            <div className="text-xs uppercase tracking-wider font-bold text-neutral-800 mb-3 flex items-center justify-between">
+            <div className="text-xs uppercase tracking-wider font-bold text-neutral-800 mb-3 flex items-center justify-between gap-2">
               <span className="flex items-center gap-2 text-neutral-950 font-bold">
-                <Calendar className="w-4 h-4 text-amber-600" />
-                <span>Check Availability & Direct Best Rate Guarantee</span>
+                <Calendar className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>Check Availability & Best Rate</span>
               </span>
               <span className="hidden sm:inline text-[11px] text-neutral-500 font-normal">
                 Complimentary breakfast & zero cancellation fee up to 24h prior
@@ -237,35 +245,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
               
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-neutral-700">Check-In Date</label>
+                <label htmlFor="hero-checkin" className="text-xs font-semibold text-neutral-700">Check-In Date</label>
                 <input
+                  id="hero-checkin"
                   type="date"
                   value={checkIn}
                   min={today}
-                  onChange={(e) => setCheckIn(e.target.value)}
-                  className="w-full bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors"
+                  onChange={(e) => handleCheckInChange(e.target.value)}
+                  className="w-full min-h-[44px] bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors tabular-nums"
                   required
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-neutral-700">Check-Out Date</label>
+                <label htmlFor="hero-checkout" className="text-xs font-semibold text-neutral-700">Check-Out Date</label>
                 <input
+                  id="hero-checkout"
                   type="date"
                   value={checkOut}
                   min={checkIn || today}
                   onChange={(e) => setCheckOut(e.target.value)}
-                  className="w-full bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors"
+                  className="w-full min-h-[44px] bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors tabular-nums"
                   required
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-neutral-700">Room Category</label>
+                <label htmlFor="hero-room" className="text-xs font-semibold text-neutral-700">Room Category</label>
                 <select
+                  id="hero-room"
                   value={selectedRoom}
                   onChange={(e) => setSelectedRoom(e.target.value)}
-                  className="w-full bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors"
+                  className="w-full min-h-[44px] bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors"
                 >
                   {ROOMS.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -276,11 +287,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-neutral-700">Occupancy</label>
+                <label htmlFor="hero-guests" className="text-xs font-semibold text-neutral-700">Occupancy</label>
                 <select
+                  id="hero-guests"
                   value={guests}
                   onChange={(e) => setGuests(Number(e.target.value))}
-                  className="w-full bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors"
+                  className="w-full min-h-[44px] bg-neutral-50 hover:bg-neutral-100 border border-neutral-300 rounded-lg px-3 py-2 text-base sm:text-sm text-neutral-900 focus:outline-none focus:border-neutral-900 transition-colors"
                 >
                   <option value={1}>1 Guest (Single)</option>
                   <option value={2}>2 Guests (Couple)</option>
@@ -294,7 +306,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBooking, currenc
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full py-2.5 px-4 bg-neutral-950 hover:bg-neutral-800 active:bg-black text-white font-semibold text-xs sm:text-sm rounded-lg shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer h-[42px]"
+                  className="w-full min-h-[44px] py-2.5 px-4 bg-neutral-950 hover:bg-neutral-800 active:bg-black text-white font-semibold text-sm rounded-lg shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Check Rates & Book</span>
                   <ArrowRight className="w-4 h-4 text-amber-400" />

@@ -9,15 +9,27 @@
   --color-resort-dark: #04091e;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1, h2, h3, .font-display {
   font-family: var(--font-serif);
+}
+
+/* Hide scrollbars cleanly for horizontal touch carousels/tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Accessible focus-visible indicator */

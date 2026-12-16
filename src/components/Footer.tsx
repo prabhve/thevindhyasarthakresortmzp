@@ -12,23 +12,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
     <footer className="bg-neutral-950 border-t border-neutral-900 text-neutral-400 text-xs">
 
       {/* Upper Quick CTA strip */}
-      <div className="border-b border-neutral-900/80 py-10 bg-neutral-900/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="border-b border-neutral-900/80 py-8 sm:py-10 bg-neutral-900/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div>
-            <h4 className="text-xl font-bold text-white">
+            <h4 className="text-lg sm:text-xl font-bold text-white">
               Planning a Stay or Grand Wedding Celebration?
             </h4>
             <p className="text-neutral-400 text-xs sm:text-sm mt-1">
               Connect directly with our 24/7 front office for room tariffs, wedding lawns, and custom group packages.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
             <motion.button
               type="button"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={onOpenBooking}
-              className="px-5 py-2.5 bg-white hover:bg-neutral-100 text-neutral-950 font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
+              className="w-full sm:w-auto min-h-[44px] justify-center px-5 py-2.5 bg-white hover:bg-neutral-100 text-neutral-950 font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap"
             >
               <Calendar className="w-4 h-4 text-amber-600" />
               <span>Book Online</span>
@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm rounded-md transition-colors flex items-center gap-2"
+              className="w-full sm:w-auto min-h-[44px] justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm rounded-lg transition-colors flex items-center gap-2 whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Reservation Desk</span>
@@ -49,30 +49,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
       </div>
 
       {/* Main Footer Links */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
 
           {/* Col 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <img
-                src={RESORT_INFO.media.logo}
-                alt="The Vindhyasarthak Resort"
-                className="h-12 w-auto object-contain"
-                loading="lazy"
-                decoding="async"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-              <div>
-                <span className="font-display text-lg font-bold text-white block">
-                  The Vindhyasarthak Resort
-                </span>
-                <span className="text-[10px] tracking-widest text-amber-400 uppercase font-medium">
-                  Hotel & Banquets · Mirzapur
-                </span>
-              </div>
+            <div>
+              <span className="font-display text-xl sm:text-2xl font-bold text-white block tracking-tight">
+                The Vindhyasarthak Resort
+              </span>
+              <span className="text-[10px] tracking-widest text-amber-400 uppercase font-semibold mt-0.5 block">
+                Hotel & Banquets · Mirzapur
+              </span>
             </div>
 
             <p className="text-xs text-neutral-400 leading-relaxed pr-6">
@@ -227,11 +215,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         </div>
 
         {/* Lower Legal & Copyright Strip */}
-        <div className="pt-12 mt-12 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-500">
+        <div className="pt-8 sm:pt-12 mt-10 sm:mt-12 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] text-neutral-500 text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} The Vindhyasarthak Resort Hotel & Banquet. All Rights Reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1.5">
             <a
               href={RESORT_INFO.address.googleMapsUrl}
               target="_blank"
@@ -240,7 +228,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             >
               Robertganj Rd, Belahra Mod, Mirzapur - 231001
             </a>
-            <span aria-hidden="true">·</span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
             <a href={`tel:${RESORT_INFO.phones[0]}`} className="hover:text-amber-400 transition-colors tabular-nums">
               Front Desk: {RESORT_INFO.phones[0]}
             </a>

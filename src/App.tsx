@@ -48,7 +48,7 @@ export default function App() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="min-h-screen bg-white text-neutral-900 flex flex-col font-sans selection:bg-neutral-950 selection:text-white pb-16 sm:pb-0"
+        className="min-h-screen overflow-x-clip bg-white text-neutral-900 flex flex-col font-sans selection:bg-neutral-950 selection:text-white pb-[84px] sm:pb-0"
       >
 
         {/* Top Navbar */}

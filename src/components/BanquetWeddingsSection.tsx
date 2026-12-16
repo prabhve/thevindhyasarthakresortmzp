@@ -140,7 +140,7 @@ Please share banquet availability, package details, and custom wedding quote.`;
             </StaggerContainer>
 
             {/* Banquet Inclusions Checklist */}
-            <div className="bg-neutral-900/40 border border-neutral-800/80 rounded-xl p-5 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-neutral-300">
+            <div className="bg-neutral-900/40 border border-neutral-800/80 rounded-xl p-4 sm:p-5 grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-neutral-300">
               <div className="flex items-center gap-2">
                 <Users className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>Dedicated Event Manager</span>
@@ -191,13 +191,14 @@ Please share banquet availability, package details, and custom wedding quote.`;
             <form onSubmit={handleEstimateSubmit} className="space-y-4">
               
               <div>
-                <label className="text-xs font-medium text-neutral-300 block mb-1">
+                <label htmlFor="banquet-event-type" className="text-xs font-medium text-neutral-300 block mb-1">
                   Type of Celebration / Conclave
                 </label>
                 <select
+                  id="banquet-event-type"
                   value={eventType}
                   onChange={(e) => setEventType(e.target.value)}
-                  className="w-full bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                  className="w-full min-h-[44px] bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
                 >
                   <option>Royal Destination Wedding</option>
                   <option>Ring Ceremony / Engagement</option>
@@ -209,13 +210,14 @@ Please share banquet availability, package details, and custom wedding quote.`;
               </div>
 
               <div>
-                <label className="text-xs font-medium text-neutral-300 block mb-1">
+                <label htmlFor="banquet-guest-count" className="text-xs font-medium text-neutral-300 block mb-1">
                   Estimated Number of Guests
                 </label>
                 <select
+                  id="banquet-guest-count"
                   value={guestCount}
                   onChange={(e) => setGuestCount(e.target.value)}
-                  className="w-full bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                  className="w-full min-h-[44px] bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
                 >
                   <option>100 - 250 Guests (Intimate Banquet)</option>
                   <option>300 - 500 Guests (Grand Hall)</option>
@@ -225,25 +227,27 @@ Please share banquet availability, package details, and custom wedding quote.`;
               </div>
 
               <div>
-                <label className="text-xs font-medium text-neutral-300 block mb-1">
+                <label htmlFor="banquet-event-date" className="text-xs font-medium text-neutral-300 block mb-1">
                   Preferred Event Date (Approximate)
                 </label>
                 <input
+                  id="banquet-event-date"
                   type="date"
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                  className="w-full min-h-[44px] bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors tabular-nums"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-neutral-300 block mb-1">
+                <label htmlFor="banquet-catering" className="text-xs font-medium text-neutral-300 block mb-1">
                   Catering & Menu Preference
                 </label>
                 <select
+                  id="banquet-catering"
                   value={cateringType}
                   onChange={(e) => setCateringType(e.target.value)}
-                  className="w-full bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                  className="w-full min-h-[44px] bg-neutral-950 border border-neutral-700 rounded-md px-3 py-2 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
                 >
                   <option>Royal Desi & Multicuisine Live Stalls (Pure Veg)</option>
                   <option>Gourmet Awadhi, Continental & Chinese Spread</option>
@@ -274,7 +278,7 @@ Please share banquet availability, package details, and custom wedding quote.`;
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setQuoteSuccess(true)}
-                className="w-full py-3 px-4 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-neutral-950 font-bold text-xs sm:text-sm rounded-md shadow-lg shadow-amber-500/20 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[44px] py-3 px-4 bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-neutral-950 font-bold text-xs sm:text-sm rounded-md shadow-lg shadow-amber-500/20 transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Get Instant WhatsApp Wedding Package</span>
@@ -284,7 +288,7 @@ Please share banquet availability, package details, and custom wedding quote.`;
                 <span className="text-[11px] text-neutral-400 block mb-1">Prefer to talk with our Banquet Director directly?</span>
                 <a
                   href={`tel:${RESORT_INFO.phones[1] || RESORT_INFO.phones[0]}`}
-                  className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-semibold"
+                  className="inline-flex items-center justify-center min-h-[40px] gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-semibold"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call Banquet Desk: {RESORT_INFO.phones[1] || RESORT_INFO.phones[0]}</span>

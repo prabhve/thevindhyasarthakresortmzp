@@ -88,25 +88,29 @@ export const DiningSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-neutral-500 mb-2 font-medium">
-                    <Flame className="w-4 h-4 text-amber-600" />
-                    <span>Baati Chokha & Handi Specialities</span>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 mb-2 font-medium">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Flame className="w-4 h-4 text-amber-600 shrink-0" />
+                      <span>Baati Chokha & Handi Specialities</span>
+                    </span>
                     <span aria-hidden="true">·</span>
-                    <Clock className="w-4 h-4 text-neutral-400" />
-                    <span>11:00 AM – 10:30 PM</span>
+                    <span className="inline-flex items-center gap-1.5 tabular-nums">
+                      <Clock className="w-4 h-4 text-neutral-400 shrink-0" />
+                      <span>11:00 AM – 10:30 PM</span>
+                    </span>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-neutral-950 group-hover:text-amber-700 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 group-hover:text-amber-700 transition-colors">
                     Desi Traditional Restaurant
                   </h3>
 
-                  <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
                     Experience authentic Purvanchali and Awadhi dining inside our air-conditioned mud-art and bamboo hall with traditional gaddi bolsters, khatiya seating, and clay kulhads.
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2 mt-4 text-xs text-neutral-700">
+                  <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2.5 mt-4 text-xs text-neutral-700">
                     <div className="flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                       <span>Signature Baati & Chokha</span>
@@ -126,20 +130,20 @@ export const DiningSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-5 border-t border-neutral-200 flex items-center justify-between">
+                <div className="pt-4 sm:pt-5 border-t border-neutral-200 flex items-center justify-between gap-3">
                   <button
                     onClick={() => {
                       setMenuTab('desi');
                       setShowMenuModal(true);
                     }}
-                    className="text-xs font-bold text-neutral-950 hover:text-amber-700 flex items-center gap-1 cursor-pointer group/btn"
+                    className="min-h-[44px] text-xs font-bold text-neutral-950 hover:text-amber-700 flex items-center gap-1 cursor-pointer group/btn"
                   >
                     <span>View Desi Menu</span>
                     <ArrowRight className="w-3.5 h-3.5 text-amber-600 transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </button>
                   <a
                     href={`tel:${RESORT_INFO.phones[0]}`}
-                    className="px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold rounded-lg transition-colors"
+                    className="min-h-[44px] px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center justify-center whitespace-nowrap"
                   >
                     Reserve Table
                   </a>
@@ -169,25 +173,29 @@ export const DiningSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-neutral-500 mb-2 font-medium">
-                    <Utensils className="w-4 h-4 text-amber-600" />
-                    <span>North Indian, South Indian & Pan-Asian</span>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 mb-2 font-medium">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Utensils className="w-4 h-4 text-amber-600 shrink-0" />
+                      <span>North Indian, South Indian & Pan-Asian</span>
+                    </span>
                     <span aria-hidden="true">·</span>
-                    <Clock className="w-4 h-4 text-neutral-400" />
-                    <span>7:00 AM – 11:00 PM</span>
+                    <span className="inline-flex items-center gap-1.5 tabular-nums">
+                      <Clock className="w-4 h-4 text-neutral-400 shrink-0" />
+                      <span>7:00 AM – 11:00 PM</span>
+                    </span>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-neutral-950 group-hover:text-amber-700 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 group-hover:text-amber-700 transition-colors">
                     Multicuisine & Poolside Bar
                   </h3>
 
-                  <p className="text-sm text-neutral-600 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
                     A contemporary dining hall and poolside lounge serving lavish breakfast buffets, smoky charcoal tandoori platters, crisp masala dosas, wok noodles, and refreshing mocktails.
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2 mt-4 text-xs text-neutral-700">
+                  <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-2.5 mt-4 text-xs text-neutral-700">
                     <div className="flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                       <span>Breakfast Buffet & Room Service</span>
@@ -207,20 +215,20 @@ export const DiningSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-5 border-t border-neutral-200 flex items-center justify-between">
+                <div className="pt-4 sm:pt-5 border-t border-neutral-200 flex items-center justify-between gap-3">
                   <button
                     onClick={() => {
                       setMenuTab('multicuisine');
                       setShowMenuModal(true);
                     }}
-                    className="text-xs font-bold text-neutral-950 hover:text-amber-700 flex items-center gap-1 cursor-pointer group/btn"
+                    className="min-h-[44px] text-xs font-bold text-neutral-950 hover:text-amber-700 flex items-center gap-1 cursor-pointer group/btn"
                   >
                     <span>View Global Menu</span>
                     <ArrowRight className="w-3.5 h-3.5 text-amber-600 transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </button>
                   <a
                     href={`tel:${RESORT_INFO.phones[0]}`}
-                    className="px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold rounded-lg transition-colors"
+                    className="min-h-[44px] px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center justify-center whitespace-nowrap"
                   >
                     Reserve Table
                   </a>
@@ -240,7 +248,7 @@ export const DiningSection: React.FC = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
               onClick={() => setShowMenuModal(false)}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+              className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/70 backdrop-blur-sm"
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -248,21 +256,21 @@ export const DiningSection: React.FC = () => {
                 exit={{ opacity: 0, scale: 0.96, y: 12 }}
                 transition={{ duration: 0.3, ease: LUXURY_EASE }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-2xl bg-white text-neutral-900 border border-neutral-200 rounded-2xl p-6 sm:p-8 shadow-2xl"
+                className="relative w-full max-w-2xl max-h-[92dvh] flex flex-col bg-white text-neutral-900 border border-neutral-200 rounded-2xl p-4 sm:p-8 shadow-2xl"
               >
                 <button
                   onClick={() => setShowMenuModal(false)}
-                  className="absolute top-4 right-4 p-2 text-neutral-500 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 rounded-full border border-neutral-200 transition-colors cursor-pointer"
+                  className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-500 hover:text-neutral-950 bg-neutral-100 hover:bg-neutral-200 rounded-full border border-neutral-200 transition-colors cursor-pointer"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="mb-6">
+                <div className="mb-4 sm:mb-6 pr-12 shrink-0">
                   <div className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
                     The Vindhyasarthak Resort Culinary
                   </div>
-                  <h3 className="text-2xl font-bold text-neutral-950 mt-1">
+                  <h3 className="text-xl sm:text-2xl font-bold text-neutral-950 mt-1">
                     Signature Menu Selections
                   </h3>
                   <p className="text-xs text-neutral-600 mt-1">
@@ -273,7 +281,7 @@ export const DiningSection: React.FC = () => {
                   <div className="flex items-center gap-1 sm:gap-2 mt-4 p-1 bg-neutral-100 border border-neutral-200 rounded-lg overflow-x-auto no-scrollbar">
                     <button
                       onClick={() => setMenuTab('desi')}
-                      className={`flex-1 min-w-[85px] py-2 px-2 text-[11px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer text-center ${
+                      className={`flex-1 min-w-[85px] min-h-[38px] py-2 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer text-center whitespace-nowrap ${
                         menuTab === 'desi' ? 'bg-white text-neutral-950 font-bold shadow-sm' : 'text-neutral-600 hover:text-neutral-950'
                       }`}
                     >
@@ -281,7 +289,7 @@ export const DiningSection: React.FC = () => {
                     </button>
                     <button
                       onClick={() => setMenuTab('multicuisine')}
-                      className={`flex-1 min-w-[95px] py-2 px-2 text-[11px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer text-center ${
+                      className={`flex-1 min-w-[95px] min-h-[38px] py-2 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer text-center whitespace-nowrap ${
                         menuTab === 'multicuisine' ? 'bg-white text-neutral-950 font-bold shadow-sm' : 'text-neutral-600 hover:text-neutral-950'
                       }`}
                     >
@@ -289,7 +297,7 @@ export const DiningSection: React.FC = () => {
                     </button>
                     <button
                       onClick={() => setMenuTab('poolside')}
-                      className={`flex-1 min-w-[90px] py-2 px-2 text-[11px] sm:text-xs font-medium rounded-md transition-colors cursor-pointer text-center ${
+                      className={`flex-1 min-w-[90px] min-h-[38px] py-2 px-2 text-xs font-medium rounded-md transition-colors cursor-pointer text-center whitespace-nowrap ${
                         menuTab === 'poolside' ? 'bg-white text-neutral-950 font-bold shadow-sm' : 'text-neutral-600 hover:text-neutral-950'
                       }`}
                     >
@@ -306,10 +314,10 @@ export const DiningSection: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2, ease: LUXURY_EASE }}
-                    className="space-y-3.5 max-h-[50vh] overflow-y-auto pr-2"
+                    className="space-y-3 overflow-y-auto pr-1 flex-1"
                   >
                     {menuHighlights[menuTab].map((item, idx) => (
-                      <div key={idx} className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-xl flex items-start justify-between gap-4">
+                      <div key={idx} className="p-3.5 bg-neutral-50 border border-neutral-200 rounded-xl flex items-start justify-between gap-3 sm:gap-4">
                         <div>
                           <h4 className="text-sm font-bold text-neutral-950">{item.name}</h4>
                           <p className="text-xs text-neutral-600 mt-0.5">{item.desc}</p>
@@ -322,13 +330,13 @@ export const DiningSection: React.FC = () => {
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="pt-5 border-t border-neutral-200 flex items-center justify-between mt-4 gap-3">
+                <div className="pt-4 sm:pt-5 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between mt-4 gap-3 shrink-0">
                   <span className="text-xs text-neutral-500">
                     Pure vegetarian & custom Jain options available upon request.
                   </span>
                   <a
                     href={`tel:${RESORT_INFO.phones[0]}`}
-                    className="px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-bold rounded-lg shrink-0"
+                    className="w-full sm:w-auto min-h-[44px] px-4 py-2 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-bold rounded-lg shrink-0 inline-flex items-center justify-center"
                   >
                     Call Order Desk
                   </a>

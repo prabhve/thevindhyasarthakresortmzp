@@ -83,7 +83,7 @@ export const GallerySection: React.FC = () => {
         </div>
 
         {/* Filter Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 sm:mb-8 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {filterOptions.map((opt) => (
             <button
               key={opt.id}
@@ -91,7 +91,7 @@ export const GallerySection: React.FC = () => {
                 setFilter(opt.id);
                 setLightboxIndex(null);
               }}
-              className={`px-4 py-2 text-xs font-semibold rounded-lg whitespace-nowrap transition-all cursor-pointer ${
+              className={`min-h-[42px] px-4 py-2 text-xs font-semibold rounded-lg whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                 filter === opt.id
                   ? 'bg-neutral-950 text-white shadow-sm'
                   : 'bg-neutral-100 text-neutral-700 hover:text-neutral-950 hover:bg-neutral-200'
@@ -158,7 +158,7 @@ export const GallerySection: React.FC = () => {
             >
               <button
                 onClick={() => setLightboxIndex(null)}
-                className="absolute top-5 right-5 p-2 text-neutral-300 hover:text-white bg-neutral-900/80 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
+                className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-300 hover:text-white bg-neutral-900/90 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
                 aria-label="Close Lightbox"
               >
                 <X className="w-6 h-6" />
@@ -169,7 +169,7 @@ export const GallerySection: React.FC = () => {
                   e.stopPropagation();
                   prevLightbox();
                 }}
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 p-3 text-white bg-neutral-900/80 hover:bg-neutral-800 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
+                className="hidden sm:flex items-center justify-center absolute left-5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] text-white bg-neutral-900/80 hover:bg-neutral-800 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
                 aria-label="Previous photo"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -180,7 +180,7 @@ export const GallerySection: React.FC = () => {
                   e.stopPropagation();
                   nextLightbox();
                 }}
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 p-3 text-white bg-neutral-900/80 hover:bg-neutral-800 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
+                className="hidden sm:flex items-center justify-center absolute right-5 top-1/2 -translate-y-1/2 min-h-[48px] min-w-[48px] text-white bg-neutral-900/80 hover:bg-neutral-800 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
                 aria-label="Next photo"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -188,30 +188,54 @@ export const GallerySection: React.FC = () => {
 
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="max-w-5xl max-h-[85vh] flex flex-col items-center"
+                className="w-full max-w-5xl max-h-[90dvh] flex flex-col items-center"
               >
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={filteredItems[lightboxIndex].id}
                     src={filteredItems[lightboxIndex].src}
                     alt={filteredItems[lightboxIndex].title}
-                    initial={{ opacity: 0, scale: 0.97 }}
+                    initial={{ opacity: 0.4, scale: 0.97 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.25, ease: LUXURY_EASE }}
-                    className="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-2xl"
+                    exit={{ opacity: 0.4, scale: 0.97 }}
+                    transition={{ duration: 0.24, ease: LUXURY_EASE }}
+                    className="max-h-[64dvh] sm:max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-2xl"
                   />
                 </AnimatePresence>
-                <div className="mt-4 text-center px-4">
-                  <span className="text-xs text-amber-400 uppercase tracking-widest font-semibold">
+                <div className="mt-4 text-center px-2 sm:px-4">
+                  <span className="text-[11px] sm:text-xs text-amber-400 uppercase tracking-widest font-semibold tabular-nums">
                     {filteredItems[lightboxIndex].categoryLabel} · Photo {lightboxIndex + 1} of {filteredItems.length}
                   </span>
-                  <h4 className="text-lg font-bold text-white mt-0.5">
+                  <h4 className="text-base sm:text-lg font-bold text-white mt-0.5">
                     {filteredItems[lightboxIndex].title}
                   </h4>
-                  <p className="text-xs text-neutral-300 mt-0.5">
+                  <p className="text-xs text-neutral-300 mt-0.5 max-w-xl mx-auto">
                     {filteredItems[lightboxIndex].caption}
                   </p>
+                </div>
+
+                {/* Thumb-friendly Prev/Next controls on mobile */}
+                <div className="sm:hidden flex items-center justify-center gap-4 mt-4 w-full">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      prevLightbox();
+                    }}
+                    className="flex-1 max-w-[140px] min-h-[44px] px-4 py-2 text-xs font-semibold text-white bg-neutral-900/90 hover:bg-neutral-800 rounded-xl border border-neutral-700 flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Previous</span>
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      nextLightbox();
+                    }}
+                    className="flex-1 max-w-[140px] min-h-[44px] px-4 py-2 text-xs font-semibold text-white bg-neutral-900/90 hover:bg-neutral-800 rounded-xl border border-neutral-700 flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Next</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
             </motion.div>
@@ -227,7 +251,7 @@ export const GallerySection: React.FC = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
               onClick={() => setShowVideoModal(false)}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 backdrop-blur-md"
+              className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/95 backdrop-blur-md"
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 12 }}
@@ -239,14 +263,14 @@ export const GallerySection: React.FC = () => {
               >
                 <button
                   onClick={() => setShowVideoModal(false)}
-                  className="absolute top-4 right-4 p-2 text-neutral-400 hover:text-white bg-neutral-900/80 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 min-h-[44px] min-w-[44px] flex items-center justify-center text-neutral-300 hover:text-white bg-neutral-900/90 rounded-full border border-neutral-700 transition-colors z-50 cursor-pointer"
                   aria-label="Close video"
                 >
                   <X className="w-5 h-5" />
                 </button>
                 
-                <div className="p-4 bg-neutral-900 border-b border-neutral-800">
-                  <h4 className="text-base font-bold text-white">
+                <div className="p-4 pr-14 bg-neutral-900 border-b border-neutral-800">
+                  <h4 className="text-sm sm:text-base font-bold text-white">
                     The Vindhyasarthak Resort & Banquet Walkthrough Tour
                   </h4>
                   <p className="text-xs text-neutral-400">

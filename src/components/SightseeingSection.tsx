@@ -33,14 +33,14 @@ export const SightseeingSection: React.FC = () => {
         </div>
 
         {/* Mobile Attraction Quick Selector */}
-        <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar">
+        <div className="lg:hidden flex items-center gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {SIGHTSEEING.map((item) => {
             const isSelected = selectedAttraction.id === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => setSelectedAttraction(item)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+                className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
                   isSelected
                     ? 'bg-neutral-950 text-white border-neutral-950 shadow-sm'
                     : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-100'
@@ -106,7 +106,7 @@ export const SightseeingSection: React.FC = () => {
           </div>
 
           {/* Right Column: Active Destination Dossier with Smooth AnimatePresence */}
-          <div className="lg:col-span-6 bg-white border border-neutral-200 rounded-2xl p-5 sm:p-8 shadow-md sticky top-24 text-neutral-900 overflow-hidden">
+          <div className="lg:col-span-6 bg-white border border-neutral-200 rounded-2xl p-5 sm:p-8 shadow-md lg:sticky lg:top-24 text-neutral-900 overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedAttraction.id}
@@ -156,23 +156,23 @@ export const SightseeingSection: React.FC = () => {
                 </div>
 
                 {/* Resort Tour Desk Assistance Card */}
-                <div className="p-5 bg-neutral-50 border border-neutral-200 rounded-xl space-y-3">
+                <div className="p-4 sm:p-5 bg-neutral-50 border border-neutral-200 rounded-xl space-y-3">
                   <div className="flex items-center gap-2 text-xs text-neutral-900">
-                    <Car className="w-4 h-4 text-amber-600" />
+                    <Car className="w-4 h-4 text-amber-600 shrink-0" />
                     <span className="font-bold text-neutral-950">Resort Chauffeur Service Available</span>
                   </div>
                   <p className="text-xs text-neutral-600 leading-relaxed">
                     Rent comfortable AC Sedans or 7-Seater SUVs directly from our resort front desk with experienced local drivers who know the temples and waterfall spots intimately.
                   </p>
 
-                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                  <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                     <motion.a
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       href={getCabWhatsAppHref(selectedAttraction)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
+                      className="w-full sm:w-auto min-h-[44px] justify-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       <span>Arrange Chauffeur On WhatsApp</span>
@@ -180,7 +180,7 @@ export const SightseeingSection: React.FC = () => {
 
                     <a
                       href={`tel:${RESORT_INFO.phones[0]}`}
-                      className="px-3 py-2 bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                      className="w-full sm:w-auto min-h-[44px] justify-center px-3.5 py-2.5 bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors"
                     >
                       <Phone className="w-3.5 h-3.5 text-neutral-700" />
                       <span>Call Travel Desk</span>

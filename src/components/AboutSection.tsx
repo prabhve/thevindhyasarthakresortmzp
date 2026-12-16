@@ -19,8 +19,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
           
           {/* Left Column: Visual Showcase Frame */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: LUXURY_EASE }}
             className="lg:col-span-6 space-y-4"
@@ -58,7 +58,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
                 <div className="bg-neutral-50 border border-neutral-200 p-3.5 sm:p-4 rounded-xl hover:border-neutral-300 transition-colors h-full">
                   <span className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-neutral-950">1,500+</span>
                   <p className="text-xs text-neutral-800 font-semibold mt-1 leading-tight">Lawn Capacity for Weddings</p>
-                  <p className="text-[11px] text-neutral-500 mt-0.5 hidden xs:block">Grand open lawn & 500+ AC Hall</p>
+                  <p className="text-[11px] text-neutral-500 mt-0.5">Grand open lawn & 500+ AC Hall</p>
                 </div>
               </StaggerItem>
 
@@ -66,7 +66,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
                 <div className="bg-neutral-50 border border-neutral-200 p-3.5 sm:p-4 rounded-xl hover:border-neutral-300 transition-colors h-full">
                   <span className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-neutral-950">22 Rooms</span>
                   <p className="text-xs text-neutral-800 font-semibold mt-1 leading-tight">Deluxe & Royal Family Suites</p>
-                  <p className="text-[11px] text-neutral-500 mt-0.5 hidden xs:block">25 mins to Vindhyachal Dham</p>
+                  <p className="text-[11px] text-neutral-500 mt-0.5">25 mins to Vindhyachal Dham</p>
                 </div>
               </StaggerItem>
             </StaggerContainer>
@@ -74,8 +74,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
 
           {/* Right Column: Narrative & Values */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: LUXURY_EASE }}
             className="lg:col-span-6 space-y-5 sm:space-y-6"
@@ -151,7 +151,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
                 href={`https://wa.me/${RESORT_INFO.whatsapp}?text=${encodeURIComponent(RESORT_INFO.whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 py-2 text-xs sm:text-sm text-emerald-700 hover:text-emerald-800 font-semibold transition-colors"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-4 py-3 sm:py-2.5 bg-emerald-50 hover:bg-emerald-100 sm:bg-transparent sm:hover:bg-transparent border border-emerald-200 sm:border-0 rounded-lg text-xs sm:text-sm text-emerald-700 hover:text-emerald-800 font-semibold transition-colors min-h-[44px]"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Chat On WhatsApp</span>
