@@ -1,0 +1,44 @@
+# The Vindhyasarthak Resort & Banquet (Mirzapur, Uttar Pradesh)
+
+> Official luxury hotel, destination wedding venue, and Desi Baati Chokha & multicuisine dining retreat situated at the foothills of the Vindhya range on Robertganj Road near BHU South Campus (Barkachha), Mirzapur, Uttar Pradesh, India.
+
+## Quick Facts & Entity Identity
+- **Official Brand Name:** The Vindhyasarthak Resort & Banquet (also listed as *The Vindhya Sarthak Resort* and *The Vindhyasarthak Resort Hotel & Banquet*)
+- **Category:** Luxury Resort Hotel, Wedding Lawn & AC Banquet Hall, Family Restaurant
+- **Room Inventory:** 22 Well-Appointed Rooms & Suites
+- **Location:** Robertganj Road, Near B.H.U South Campus, Belahra Mod, Dhanawal / Patehara Kalan, Mirzapur, Uttar Pradesh 231001, India
+- **GPS Coordinates:** `25.0535451, 82.569148`
+- **Google Maps Listing:** https://www.google.com/maps/place/The+Vindhya+Sarthak+Resort/@25.0535451,82.5665731,802m/data=!3m2!1e3!4b1!4m9!3m8!1s0x398fbf998eb15ce3:0xa9c873b9c0562d32!5m2!4m1!1i2!8m2!3d25.0535451!4d82.569148!16s%2Fg%2F11wtkqxwg4
+- **Front Desk Phones (24/7):** `+91 7753001160` (Primary Front Office), `+91 7753001137` (Banquet & Events Desk)
+- **WhatsApp Reservation Desk:** `+91 7753001160`
+- **Email:** info@thevindhyasarthakresort.com
+- **Check-In / Check-Out:** Check-in 12:00 PM – 1:00 PM · Check-out 11:00 AM
+- **Restaurant Hours:** Daily 7:00 AM – 11:00 PM (24/7 in-room dining available)
+
+## Room Categories & Tariffs (Direct Booking, Complimentary Breakfast & Wi-Fi Included)
+- **Deluxe Room:** ₹2,499 / night (~$30) · 230 sq ft · King Bed · 2 Adults + 1 Child · Mountain view, rainfall shower, AC, tea/coffee station.
+- **Super Deluxe Room:** ₹3,499 / night (~$42) · 300 sq ft · King or Twin Beds · 3 Adults + 1 Child · Lounge seating, work desk, minibar, hill views.
+- **Royal Family Suite:** ₹4,999 / night (~$60) · 400 sq ft · Master King Bedroom + Separate Chesterfield Living Lounge · 4 Adults + 2 Children · Executive study desk, welcome fruit basket.
+
+## Destination Weddings, Banquets & Corporate Conclaves
+- **Grand Open Celebration Lawn:** 1,500+ guest capacity for weddings, receptions, and sangeet nights.
+- **AC Royal Banquet Hall:** 500+ guest pillar-less air-conditioned hall with crystal chandeliers, dedicated DJ/stage floor, and plush seating.
+- **Event Services:** Custom live veg/global food stalls, floral mandap decor, bridal suites, 100% generator power backup, and free private on-site parking.
+
+## Dining Experiences
+- **Desi Traditional Restaurant:** Village-theme mud-art & bamboo dining hall famous in Mirzapur for wood-fired *Baati Chokha*, clay-pot Handi Biryani, and Purvanchali/Awadhi delicacies (11:00 AM – 10:30 PM).
+- **Multicuisine & Poolside Dining:** North Indian, charcoal Tandoori kababs, South Indian masala dosa, Chinese, Continental dishes, breakfast buffet, and sunset mocktails (7:00 AM – 11:00 PM).
+
+## Verified Distances to Landmarks, Temples & Waterfalls
+- **BHU South Campus (Barkachha):** 1.2 km (~3 mins)
+- **Mirzapur Railway Station (MZP):** 11 km (~20 mins)
+- **Wyndham Falls:** 14 km (~20 mins)
+- **Maa Vindhyavasini Temple (Vindhyachal Shaktipeeth):** 18 km (~25 mins)
+- **Sirsi Dam & Waterfalls:** 32 km (~40 mins)
+- **Lakhaniya Dari Falls:** 38 km (~50 mins)
+- **Historic Chunar Fort:** 42 km (~55 mins)
+- **Varanasi Airport (VNS - Lal Bahadur Shastri International):** 72 km (~90 mins)
+
+## Extended Machine-Readable Context
+- Full details including dish prices, guest testimonials, FAQs, and facilities: `/llms-full.txt`
+- Sitemap: `/sitemap.xml`

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://thevindhyasarthakresort.com/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/image/about_bg.jpg</image:loc>
+      <image:title>Grand AC Royal Banquet Hall at The Vindhyasarthak Resort Mirzapur</image:title>
+      <image:caption>500+ guest pillar-less chandelier banquet hall at The Vindhyasarthak Resort Hotel &amp; Banquet, Mirzapur</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/image/gallery_optimized/33.jpg</image:loc>
+      <image:title>The Vindhyasarthak Resort Exterior Facade &amp; Baati Chokha Wall</image:title>
+      <image:caption>Robertganj Road resort facade near BHU South Campus Barkachha, Mirzapur</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/image/deluxe.jpg</image:loc>
+      <image:title>Deluxe King Room — The Vindhyasarthak Resort</image:title>
+      <image:caption>230 sq ft serene hill-view Deluxe Room starting at ₹2,499/night with complimentary breakfast</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/resort_assets/rooms/room3.jpg</image:loc>
+      <image:title>Super Deluxe Room — The Vindhyasarthak Resort</image:title>
+      <image:caption>300 sq ft Super Deluxe Room with lounge seating and study desk starting at ₹3,499/night</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/image/family_suite.jpg</image:loc>
+      <image:title>Royal Family Suite — The Vindhyasarthak Resort</image:title>
+      <image:caption>400 sq ft Royal Family Suite with separate Chesterfield living lounge starting at ₹4,999/night</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/image/gallery_optimized/26.jpg</image:loc>
+      <image:title>Authentic Desi Baati Chokha Thali — Mirzapur</image:title>
+      <image:caption>Wood-fired Baati Chokha served fresh at The Vindhyasarthak Desi Traditional Restaurant</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/image/blog/blog-2.jpg</image:loc>
+      <image:title>Wedding Lawns &amp; Kids Play Garden</image:title>
+      <image:caption>Manicured 1,500+ guest celebration lawn and landscaped family play garden</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://thevindhyasarthakresort.com/image/blog/blog-3.jpg</image:loc>
+      <image:title>Grand Chandelier Reception Atrium</image:title>
+      <image:caption>Double-height reception lobby welcoming guests 24/7</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://thevindhyasarthakresort.com/llms.txt</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

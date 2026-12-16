@@ -2,18 +2,400 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Vindhyasarthak Resort & Banquet | Mirzapur</title>
-    <meta name="description" content="22-room luxury retreat and wedding destination near BHU South Campus, Mirzapur. Featuring deluxe suites, 1,500+ guest wedding lawns, AC banquet hall, swimming pool, and signature Desi Baati Chokha dining." />
-    <meta property="og:title" content="The Vindhyasarthak Resort & Banquet | Mirzapur" />
-    <meta property="og:description" content="22-room luxury retreat and wedding destination near BHU South Campus, Mirzapur. Featuring deluxe suites, 1,500+ guest wedding lawns, AC banquet hall, swimming pool, and signature Desi Baati Chokha dining." />
-    <meta property="og:image" content="/image/ResortLogo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary SEO Title & Meta Description (Optimal 58 / 152 chars) -->
+    <title>The Vindhyasarthak Resort & Banquet | Mirzapur Luxury Stay</title>
+    <meta
+      name="description"
+      content="Book 22-room luxury suites, 1,500+ guest wedding lawns, AC banquet hall & Desi Baati Chokha dining near BHU South Campus & Vindhyachal Temple, Mirzapur."
+    />
+    <meta
+      name="keywords"
+      content="The Vindhyasarthak Resort, The Vindhya Sarthak Resort, best resort in Mirzapur, hotel near BHU South Campus Barkachha, wedding lawn in Mirzapur, banquet hall Mirzapur, hotel near Maa Vindhyavasini Temple Vindhyachal, Baati Chokha restaurant Mirzapur, family resort near Wyndham Falls, Robertganj Road resort"
+    />
+    <meta name="author" content="The Vindhyasarthak Resort Hotel & Banquet" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="apple-mobile-web-app-title" content="Vindhyasarthak Resort" />
+    <meta name="format-detection" content="telephone=yes" />
+
+    <!-- Local Geographic SEO Signals (Mirzapur, Uttar Pradesh) -->
+    <meta name="geo.region" content="IN-UP" />
+    <meta name="geo.placename" content="Mirzapur, Uttar Pradesh, India" />
+    <meta name="geo.position" content="25.0535451;82.569148" />
+    <meta name="ICBM" content="25.0535451, 82.569148" />
+
+    <!-- Canonical & AI Discovery Links -->
+    <link rel="canonical" href="https://thevindhyasarthakresort.com/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context & Resort Fact Sheet" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- OpenGraph Social Share Card -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="The Vindhyasarthak Resort & Banquet" />
+    <meta property="og:url" content="https://thevindhyasarthakresort.com/" />
+    <meta property="og:title" content="The Vindhyasarthak Resort & Banquet | Mirzapur Luxury Stay" />
+    <meta
+      property="og:description"
+      content="Book 22-room luxury suites, 1,500+ guest wedding lawns, AC banquet hall & Desi Baati Chokha dining near BHU South Campus & Vindhyachal Temple, Mirzapur."
+    />
+    <meta property="og:image" content="/image/about_bg.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Grand AC Royal Banquet Hall and resort interiors at The Vindhyasarthak Resort, Mirzapur" />
+
+    <!-- Twitter / X Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Vindhyasarthak Resort & Banquet | Mirzapur Luxury Stay" />
+    <meta
+      name="twitter:description"
+      content="22 luxury rooms, 1,500+ guest wedding lawns, 500+ AC banquet hall & authentic Baati Chokha dining near BHU South Campus, Mirzapur."
+    />
+    <meta name="twitter:image" content="/image/about_bg.jpg" />
+    <meta name="twitter:image:alt" content="The Vindhyasarthak Resort & Banquet in Mirzapur, Uttar Pradesh" />
+
+    <!-- Icons & Core Web Vitals Preloads -->
     <link rel="icon" type="image/png" href="/image/ResortLogo.png" />
+    <link rel="apple-touch-icon" href="/image/ResortLogo.png" />
+    <link rel="preload" as="image" href="/image/about_bg.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Runtime Canonical & OG URL Resolver for Dynamic Deployments -->
+    <script>
+      (function () {
+        try {
+          var origin = window.location.origin;
+          var canonicalUrl = origin + window.location.pathname;
+          var canonicalEl = document.querySelector('link[rel="canonical"]');
+          if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+          var ogUrlEl = document.querySelector('meta[property="og:url"]');
+          if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalUrl);
+          var ogImgEl = document.querySelector('meta[property="og:image"]');
+          if (ogImgEl && ogImgEl.getAttribute('content').startsWith('/')) {
+            ogImgEl.setAttribute('content', origin + ogImgEl.getAttribute('content'));
+          }
+          var twImgEl = document.querySelector('meta[name="twitter:image"]');
+          if (twImgEl && twImgEl.getAttribute('content').startsWith('/')) {
+            twImgEl.setAttribute('content', origin + twImgEl.getAttribute('content'));
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Comprehensive AEO / GEO / SEO Schema.org Structured Data (@graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["Resort", "Hotel", "LodgingBusiness", "LocalBusiness"],
+            "@id": "https://thevindhyasarthakresort.com/#resort",
+            "name": "The Vindhyasarthak Resort & Banquet",
+            "alternateName": [
+              "The Vindhya Sarthak Resort",
+              "The Vindhyasarthak Resort Hotel & Banquet",
+              "Vindhya Sarthak Resort Mirzapur"
+            ],
+            "description": "22-room luxury resort and premier wedding banquet destination near BHU South Campus Barkachha in Mirzapur, Uttar Pradesh. Features Deluxe Rooms, Super Deluxe Rooms, Royal Family Suites, 1,500+ guest wedding lawns, 500+ guest pillar-less AC banquet hall, swimming pool, kids play garden, and signature Desi Baati Chokha & multicuisine dining.",
+            "url": "https://thevindhyasarthakresort.com/",
+            "telephone": ["+91-7753001160", "+91-7753001137"],
+            "email": "info@thevindhyasarthakresort.com",
+            "priceRange": "₹2,499 - ₹4,999+",
+            "currenciesAccepted": "INR, USD",
+            "paymentAccepted": "Cash, UPI, Credit Card, Debit Card, Bank Transfer",
+            "numberOfRooms": 22,
+            "checkinTime": "12:00",
+            "checkoutTime": "11:00",
+            "petsAllowed": false,
+            "image": [
+              "/image/about_bg.jpg",
+              "/image/gallery_optimized/33.jpg",
+              "/image/deluxe.jpg",
+              "/resort_assets/rooms/room3.jpg",
+              "/image/family_suite.jpg",
+              "/image/gallery_optimized/26.jpg",
+              "/image/blog/blog-2.jpg",
+              "/image/blog/blog-3.jpg"
+            ],
+            "logo": {
+              "@type": "ImageObject",
+              "url": "/image/ResortLogo.png"
+            },
+            "hasMap": "https://www.google.com/maps/place/The+Vindhya+Sarthak+Resort/@25.0535451,82.5665731,802m/data=!3m2!1e3!4b1!4m9!3m8!1s0x398fbf998eb15ce3:0xa9c873b9c0562d32!5m2!4m1!1i2!8m2!3d25.0535451!4d82.569148!16s%2Fg%2F11wtkqxwg4",
+            "sameAs": [
+              "https://www.google.com/maps/place/The+Vindhya+Sarthak+Resort/@25.0535451,82.5665731,802m/data=!3m2!1e3!4b1!4m9!3m8!1s0x398fbf998eb15ce3:0xa9c873b9c0562d32!5m2!4m1!1i2!8m2!3d25.0535451!4d82.569148!16s%2Fg%2F11wtkqxwg4"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Robertganj Road, Near B.H.U South Campus, Belahra Mod, Dhanawal / Patehara Kalan",
+              "addressLocality": "Mirzapur",
+              "addressRegion": "Uttar Pradesh",
+              "postalCode": "231001",
+              "addressCountry": "IN"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 25.0535451,
+              "longitude": 82.569148
+            },
+            "areaServed": [
+              { "@type": "City", "name": "Mirzapur" },
+              { "@type": "Place", "name": "Vindhyachal" },
+              { "@type": "City", "name": "Varanasi" },
+              { "@type": "City", "name": "Prayagraj" },
+              { "@type": "AdministrativeArea", "name": "Sonbhadra" }
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "00:00",
+                "closes": "23:59"
+              }
+            ],
+            "amenityFeature": [
+              { "@type": "LocationFeatureSpecification", "name": "Swimming Pool", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Free High-Speed Wi-Fi", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Free Private Parking", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "1,500+ Guest Wedding Lawn", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "500+ Guest Pillar-Less AC Banquet Hall", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Desi Traditional & Multicuisine Restaurant", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Children's Play Park & Garden", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Indoor Game Club (Carrom & Chess)", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "24/7 Front Desk & Chauffeur Car Rental", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "100% Power Backup", "value": true }
+            ],
+            "containsPlace": [
+              {
+                "@type": "HotelRoom",
+                "name": "Deluxe Room",
+                "description": "230 sq ft serene hill-view room with King-size bed, rainfall shower, AC, complimentary gourmet breakfast, and free Wi-Fi.",
+                "bed": { "@type": "BedDetails", "typeOfBed": "King Bed", "numberOfBeds": 1 },
+                "floorSize": { "@type": "QuantitativeValue", "value": 230, "unitCode": "FTK" },
+                "occupancy": { "@type": "QuantitativeValue", "maxValue": 3 },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "2499",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://thevindhyasarthakresort.com/#rooms"
+                }
+              },
+              {
+                "@type": "HotelRoom",
+                "name": "Super Deluxe Room",
+                "description": "300 sq ft spacious room with King or Twin beds, lounge seating, coffee table, work desk, minibar, and complimentary buffet breakfast.",
+                "bed": { "@type": "BedDetails", "typeOfBed": "King Bed or Twin Beds", "numberOfBeds": 1 },
+                "floorSize": { "@type": "QuantitativeValue", "value": 300, "unitCode": "FTK" },
+                "occupancy": { "@type": "QuantitativeValue", "maxValue": 4 },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "3499",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://thevindhyasarthakresort.com/#rooms"
+                }
+              },
+              {
+                "@type": "HotelRoom",
+                "name": "Royal Family Suite",
+                "description": "400 sq ft master suite with separate Chesterfield sofa living lounge, wooden writing desk, Smart TV, welcome fruit basket, and breakfast buffet.",
+                "bed": { "@type": "BedDetails", "typeOfBed": "Master King Bed + Living Lounge", "numberOfBeds": 1 },
+                "floorSize": { "@type": "QuantitativeValue", "value": 400, "unitCode": "FTK" },
+                "occupancy": { "@type": "QuantitativeValue", "maxValue": 6 },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "4999",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://thevindhyasarthakresort.com/#rooms"
+                }
+              }
+            ],
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "bestRating": "5",
+              "worstRating": "1",
+              "reviewCount": "4"
+            },
+            "review": [
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Dr. Anirudh Srivastava" },
+                "datePublished": "2026-10-01",
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "The Vindhyasarthak Resort is a peaceful retreat away from city traffic! Very clean and spacious rooms, courteous hospitality staff, and the authentic Baati Chokha in the Desi restaurant was unforgettable. Ideal base for Maa Vindhyavasini & Wyndham Falls."
+              },
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Pooja & Saurabh Mishra" },
+                "datePublished": "2025-12-01",
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "We hosted our sister's wedding across their grand lawn and chandelier banquet hall. For 900+ guests, the catering, stage decor, parking, and room blocks were managed smoothly. Every guest complimented the ambience!"
+              },
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Vikramaditya Rathore" },
+                "datePublished": "2026-02-01",
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "Impressive pillar-less AC banquet hall for our 2-day company summit near BHU South Campus. Comfortable suites, quick service, and relaxed evenings playing carrom and chess in the village lounge."
+              },
+              {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Shalini Tripathi" },
+                "datePublished": "2026-01-01",
+                "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+                "reviewBody": "Super convenient right near Barkachha Campus! Both the multicuisine dishes and the Desi Baati Chokha corner are top-notch, and kids absolutely loved the green garden play area."
+              }
+            ],
+            "knowsAbout": [
+              "Maa Vindhyavasini Temple Vindhyachal (18 km / 25 mins)",
+              "BHU South Campus Barkachha (1.2 km / 3 mins)",
+              "Wyndham Falls Mirzapur (14 km / 20 mins)",
+              "Sirsi Dam & Waterfalls (32 km / 40 mins)",
+              "Lakhaniya Dari Falls (38 km / 50 mins)",
+              "Chunar Fort (42 km / 55 mins)",
+              "Mirzapur Railway Station (11 km / 20 mins)",
+              "Varanasi Lal Bahadur Shastri Airport (72 km / 90 mins)"
+            ]
+          },
+          {
+            "@type": "EventVenue",
+            "@id": "https://thevindhyasarthakresort.com/#banquets",
+            "name": "The Vindhyasarthak Royal Wedding Lawns & AC Banquet Hall",
+            "description": "Grand 1,500+ guest landscaped marriage lawn and 500+ guest pillar-less air-conditioned crystal chandelier banquet hall with custom catering, DJ floor, bridal suites, and free parking in Mirzapur.",
+            "maximumAttendeeCapacity": 1500,
+            "isAccessibleForFree": false,
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Robertganj Road, Near B.H.U South Campus, Belahra Mod, Dhanawal / Patehara Kalan",
+              "addressLocality": "Mirzapur",
+              "addressRegion": "Uttar Pradesh",
+              "postalCode": "231001",
+              "addressCountry": "IN"
+            },
+            "branchOf": { "@id": "https://thevindhyasarthakresort.com/#resort" }
+          },
+          {
+            "@type": "Restaurant",
+            "@id": "https://thevindhyasarthakresort.com/#dining",
+            "name": "Desi Traditional Baati Chokha & Multicuisine Restaurant",
+            "description": "Village-theme mud-art Desi Traditional restaurant famous for wood-fired Baati Chokha & Purvanchali clay-pot Handi dishes, paired with an all-day Multicuisine & Poolside lounge serving North Indian, Tandoori, South Indian, Chinese, and Continental food.",
+            "servesCuisine": ["Purvanchali", "Awadhi", "North Indian", "Tandoori", "South Indian", "Chinese", "Continental"],
+            "priceRange": "₹160 - ₹380",
+            "telephone": "+91-7753001160",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "07:00",
+                "closes": "23:00"
+              }
+            ],
+            "parentOrganization": { "@id": "https://thevindhyasarthakresort.com/#resort" }
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://thevindhyasarthakresort.com/#walkthrough-video",
+            "name": "The Vindhyasarthak Resort & Banquet Walkthrough Tour — Mirzapur",
+            "description": "Property walkthrough showcasing the grand AC chandelier banquet hall, wedding lawns, 22 deluxe & family suites, swimming pool, and Desi Baati Chokha dining hall near BHU South Campus.",
+            "thumbnailUrl": "/image/about_bg.jpg",
+            "contentUrl": "/video/resort.mp4",
+            "uploadDate": "2025-12-01T00:00:00+05:30"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://thevindhyasarthakresort.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Where is The Vindhyasarthak Resort located?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The resort is situated on Robertganj Road near BHU South Campus (Barkachha), Belahra Mod, Dhanawal / Patehara Kalan, Mirzapur, Uttar Pradesh - 231001. It is 3 minutes (1.2 km) from BHU South Campus, 20 minutes (11 km) from Mirzapur Railway Station, and 25 minutes (18 km) from Maa Vindhyavasini Temple."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the check-in and check-out timings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Standard check-in starts from 12:00 PM to 1:00 PM and check-out is at 11:00 AM. Valid government photo ID (Aadhaar, Passport, or Driving License) is required at check-in. Early check-in or late check-out is accommodated subject to room availability."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can the resort arrange cabs for Vindhyachal Temple & Waterfalls?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Our 24/7 front office and travel desk arranges sanitized chauffeur-driven Sedans and SUVs for Maa Vindhyavasini Temple darshan (18 km), Wyndham Falls (14 km), Sirsi Dam (32 km), Lakhaniya Dari (38 km), Chunar Fort (42 km), Mirzapur Railway Station, and Varanasi Airport transfers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What wedding, banquet, and conference facilities do you offer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We offer a sprawling open wedding lawn accommodating 1,500+ guests alongside our grand chandelier-lit pillar-less AC banquet hall for 500+ guests, complete with custom floral mandap decor, DJ/sound setup, bridal suites, 100% power backup, free parking, and multi-cuisine catering."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What recreation facilities are available for families and children?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Guests enjoy complimentary access to our scenic swimming pool, manicured garden and children's play park, indoor Game Club (Carrom, Chess, board games) inside our Desi lounge, fitness area, and free private on-site parking."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What dining options are available at the resort?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enjoy authentic Purvanchali specialties (including signature wood-fired Baati Chokha and clay-pot Handi dishes) in our themed Desi Traditional Restaurant, alongside North Indian, Tandoori, South Indian, Chinese, and Continental cuisine in our Multicuisine & Poolside Dining area from 7:00 AM to 11:00 PM."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://thevindhyasarthakresort.com/#website",
+            "url": "https://thevindhyasarthakresort.com/",
+            "name": "The Vindhyasarthak Resort & Banquet",
+            "description": "Official booking and wedding inquiry website for The Vindhyasarthak Resort Hotel & Banquet, Mirzapur.",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://thevindhyasarthakresort.com/#resort" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://thevindhyasarthakresort.com/#breadcrumbs",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thevindhyasarthakresort.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Suites & Rooms", "item": "https://thevindhyasarthakresort.com/#rooms" },
+              { "@type": "ListItem", "position": 3, "name": "Weddings & Banquets", "item": "https://thevindhyasarthakresort.com/#banquets" },
+              { "@type": "ListItem", "position": 4, "name": "Desi & Multicuisine Dining", "item": "https://thevindhyasarthakresort.com/#dining" },
+              { "@type": "ListItem", "position": 5, "name": "Mirzapur Sightseeing", "item": "https://thevindhyasarthakresort.com/#sightseeing" },
+              { "@type": "ListItem", "position": 6, "name": "Contact & Location", "item": "https://thevindhyasarthakresort.com/#contact" }
+            ]
+          }
+        ]
+      }
+    </script>
     <script>
       (function () {
         // Intercept Vite HMR WebSocket in cloud iframe preview where WebSocket upgrades are disabled

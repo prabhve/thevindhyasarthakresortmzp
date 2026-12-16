@@ -51,6 +51,14 @@ export default function App() {
         className="min-h-screen overflow-x-clip bg-white text-neutral-900 flex flex-col font-sans selection:bg-neutral-950 selection:text-white pb-[84px] sm:pb-0"
       >
 
+        {/* Accessible Skip Link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-neutral-950 focus:text-white focus:rounded-lg focus:text-xs focus:font-bold focus:shadow-xl"
+        >
+          Skip to main content
+        </a>
+
         {/* Top Navbar */}
         <Navbar
           onOpenBooking={() => handleOpenBooking()}
@@ -59,7 +67,7 @@ export default function App() {
         />
 
         {/* Main Page Layout */}
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           {/* Hero Section with Video, Quick Search Engine, and Badges */}
           <HeroSection
             onOpenBooking={handleOpenBooking}

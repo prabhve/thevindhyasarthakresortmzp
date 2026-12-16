@@ -46,7 +46,7 @@ export const DiningSection: React.FC = () => {
   };
 
   return (
-    <section id="dining" className="py-14 sm:py-20 lg:py-24 bg-white text-neutral-900 border-b border-neutral-200">
+    <section id="dining" aria-labelledby="dining-heading" className="py-14 sm:py-20 lg:py-24 bg-white text-neutral-900 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -55,7 +55,7 @@ export const DiningSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             <span>Culinary Excellence</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
+          <h2 id="dining-heading" className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
             Flavors of The Vindhyas <br />
             <span className="font-serif italic text-neutral-700">& Global Epicurean Delights</span>
           </h2>
@@ -69,7 +69,7 @@ export const DiningSection: React.FC = () => {
           
           {/* Card 1: Desi Traditional Restaurant */}
           <StaggerItem className="h-full">
-            <motion.div
+            <motion.article
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25, ease: LUXURY_EASE }}
               className="h-full bg-neutral-50 border border-neutral-200 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-neutral-400 transition-colors shadow-sm hover:shadow-xl"
@@ -77,7 +77,7 @@ export const DiningSection: React.FC = () => {
               <div className="relative h-64 overflow-hidden bg-neutral-200">
                 <img
                   src="/image/gallery_optimized/18.jpg"
-                  alt="Desi Traditional Restaurant Village Theme Interior"
+                  alt="Desi Traditional Restaurant Village Theme Interior serving Baati Chokha at The Vindhyasarthak Resort Mirzapur"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -149,12 +149,12 @@ export const DiningSection: React.FC = () => {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           </StaggerItem>
 
           {/* Card 2: Multicuisine & Terrace Lounge */}
           <StaggerItem className="h-full">
-            <motion.div
+            <motion.article
               whileHover={{ y: -4 }}
               transition={{ duration: 0.25, ease: LUXURY_EASE }}
               className="h-full bg-neutral-50 border border-neutral-200 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-neutral-400 transition-colors shadow-sm hover:shadow-xl"
@@ -162,7 +162,7 @@ export const DiningSection: React.FC = () => {
               <div className="relative h-64 overflow-hidden bg-neutral-200">
                 <img
                   src="/image/gallery_optimized/131.jpg"
-                  alt="Charcoal Tandoori Paneer Tikka Multicuisine Restaurant"
+                  alt="Charcoal Tandoori Paneer Tikka Multicuisine Restaurant at The Vindhyasarthak Resort Mirzapur"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -234,7 +234,7 @@ export const DiningSection: React.FC = () => {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           </StaggerItem>
 
         </StaggerContainer>

@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -10,7 +11,37 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = parseInt(process.env.PORT || '3000', 10);
 
+app.set('trust proxy', true);
 app.use(express.json());
+
+function getLiveOrigin(req: express.Request): string {
+  if (process.env.APP_URL) {
+    return process.env.APP_URL.replace(/\/+$/, '');
+  }
+  const host = req.get('x-forwarded-host') || req.get('host');
+  const proto = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
+  return host ? `${proto}://${host}` : 'https://thevindhyasarthakresort.com';
+}
+
+function readPublicDiscoveryFile(filename: string): string | null {
+  const candidates = [
+    path.join(__dirname, 'public', filename),
+    path.join(__dirname, 'dist', filename),
+  ];
+  for (const filePath of candidates) {
+    if (fs.existsSync(filePath)) {
+      return fs.readFileSync(filePath, 'utf-8');
+    }
+  }
+  return null;
+}
+
+// Baseline SEO / Security headers & GEO discovery Link header
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
 
 // Initialize Gemini client if API key is present
 const geminiApiKey = process.env.GEMINI_API_KEY || '';
@@ -133,6 +164,39 @@ app.post('/api/inquiries', async (req, res) => {
   }
 });
 
+// SEO, GEO & AEO Crawler Discovery Endpoints (Host-Aware)
+app.get('/robots.txt', (req, res) => {
+  const origin = getLiveOrigin(req);
+  const content = readPublicDiscoveryFile('robots.txt') || '';
+  res.type('text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(content.replace(/https:\/\/thevindhyasarthakresort\.com/g, origin));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const origin = getLiveOrigin(req);
+  const content = readPublicDiscoveryFile('sitemap.xml') || '';
+  res.type('application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(content.replace(/https:\/\/thevindhyasarthakresort\.com/g, origin));
+});
+
+app.get('/llms.txt', (req, res) => {
+  const origin = getLiveOrigin(req);
+  const content = readPublicDiscoveryFile('llms.txt') || '';
+  res.type('text/markdown; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(content.replace(/https:\/\/thevindhyasarthakresort\.com/g, origin));
+});
+
+app.get('/llms-full.txt', (req, res) => {
+  const origin = getLiveOrigin(req);
+  const content = readPublicDiscoveryFile('llms-full.txt') || '';
+  res.type('text/markdown; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(content.replace(/https:\/\/thevindhyasarthakresort\.com/g, origin));
+});
+
 // Server setup - Dev vs Prod
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
@@ -144,11 +208,29 @@ async function startServer() {
       },
       appType: 'spa',
     });
+    app.use((req, res, next) => {
+      if (req.path === '/' || req.path.endsWith('.html')) {
+        res.setHeader('Link', '</llms.txt>; rel="alternate"; type="text/markdown"');
+      }
+      next();
+    });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static(path.join(__dirname, 'dist')));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+    app.use(express.static(path.join(__dirname, 'dist'), { index: false }));
+    app.get('*', (req, res) => {
+      const origin = getLiveOrigin(req);
+      const htmlPath = path.join(__dirname, 'dist', 'index.html');
+      if (fs.existsSync(htmlPath)) {
+        const html = fs
+          .readFileSync(htmlPath, 'utf-8')
+          .replace(/https:\/\/thevindhyasarthakresort\.com/g, origin)
+          .replace(/(property="og:image"\s+content=")\/image\//g, `$1${origin}/image/`)
+          .replace(/(name="twitter:image"\s+content=")\/image\//g, `$1${origin}/image/`);
+        res.setHeader('Link', '</llms.txt>; rel="alternate"; type="text/markdown"');
+        res.type('text/html; charset=utf-8').send(html);
+      } else {
+        res.sendFile(htmlPath);
+      }
     });
   }
 

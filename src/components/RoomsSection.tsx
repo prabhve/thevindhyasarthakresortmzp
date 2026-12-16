@@ -37,7 +37,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
   };
 
   return (
-    <section id="rooms" className="py-14 sm:py-20 lg:py-24 bg-neutral-50 text-neutral-900 border-b border-neutral-200">
+    <section id="rooms" aria-labelledby="rooms-heading" className="py-14 sm:py-20 lg:py-24 bg-neutral-50 text-neutral-900 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -46,7 +46,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             <span>22 Well-Appointed Rooms & Suites</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
+          <h2 id="rooms-heading" className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
             Restful Sanctuaries <br />
             <span className="font-serif italic text-neutral-700">Crafted For Unhurried Stays</span>
           </h2>
@@ -59,7 +59,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8" staggerDelay={0.1}>
           {ROOMS.map((room) => (
             <StaggerItem key={room.id} className="h-full">
-              <motion.div
+              <motion.article
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25, ease: LUXURY_EASE }}
                 className={`h-full flex flex-col bg-white border rounded-2xl overflow-hidden transition-shadow duration-300 hover:shadow-xl ${
@@ -72,7 +72,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
                 <div className="relative h-56 sm:h-60 overflow-hidden group bg-neutral-100">
                   <img
                     src={room.image}
-                    alt={room.name}
+                    alt={`${room.name} (${room.sizeSqFt} sq ft, ${room.bed}) at The Vindhyasarthak Resort Mirzapur`}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -162,7 +162,7 @@ export const RoomsSection: React.FC<RoomsSectionProps> = ({ onOpenBooking, curre
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </motion.article>
             </StaggerItem>
           ))}
         </StaggerContainer>

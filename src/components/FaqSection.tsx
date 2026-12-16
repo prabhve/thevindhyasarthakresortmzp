@@ -14,7 +14,7 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-neutral-50 text-neutral-900 border-b border-neutral-200">
+    <section id="faq" aria-labelledby="faq-heading" className="py-14 sm:py-20 lg:py-24 bg-neutral-50 text-neutral-900 border-b border-neutral-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -23,7 +23,7 @@ export const FaqSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             <span>Helpful Information</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight">
+          <h2 id="faq-heading" className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight">
             Frequently Asked <span className="font-serif italic text-neutral-700">Questions</span>
           </h2>
           <p className="text-neutral-600 text-xs sm:text-sm">
@@ -48,9 +48,9 @@ export const FaqSection: React.FC = () => {
                     onClick={() => toggleAccordion(idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
                   >
-                    <span className="text-sm sm:text-base font-bold text-neutral-950">
+                    <h3 className="text-sm sm:text-base font-bold text-neutral-950 font-sans">
                       {faq.q}
-                    </span>
+                    </h3>
                     <motion.div
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ duration: 0.28, ease: LUXURY_EASE }}

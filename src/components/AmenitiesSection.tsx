@@ -12,7 +12,7 @@ const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({ onOpenBooking }) => {
   return (
-    <section id="facilities" className="py-14 sm:py-20 lg:py-24 bg-neutral-50 text-neutral-900 border-b border-neutral-200">
+    <section id="facilities" aria-labelledby="facilities-heading" className="py-14 sm:py-20 lg:py-24 bg-neutral-50 text-neutral-900 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -22,7 +22,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({ onOpenBookin
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Royal Facilities</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
+            <h2 id="facilities-heading" className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
               Curated Amenities <br />
               <span className="font-serif italic text-neutral-700">For Recreation, Wellness & Rest</span>
             </h2>
@@ -46,7 +46,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({ onOpenBookin
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.07}>
           {AMENITIES.map((item) => (
             <StaggerItem key={item.id} className="h-full">
-              <motion.div
+              <motion.article
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.25, ease: LUXURY_EASE }}
                 className="h-full bg-white border border-neutral-200 rounded-2xl overflow-hidden group hover:border-neutral-400 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
@@ -54,7 +54,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({ onOpenBookin
                 <div className="relative h-48 overflow-hidden bg-neutral-100">
                   <img
                     src={item.image}
-                    alt={item.title}
+                    alt={`${item.title} — ${item.category} at The Vindhyasarthak Resort Mirzapur`}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -81,7 +81,7 @@ export const AmenitiesSection: React.FC<AmenitiesSectionProps> = ({ onOpenBookin
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </motion.article>
             </StaggerItem>
           ))}
         </StaggerContainer>

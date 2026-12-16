@@ -15,9 +15,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
       <div className="border-b border-neutral-900/80 py-8 sm:py-10 bg-neutral-900/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
           <div>
-            <h4 className="text-lg sm:text-xl font-bold text-white">
+            <h2 className="text-lg sm:text-xl font-bold text-white">
               Planning a Stay or Grand Wedding Celebration?
-            </h4>
+            </h2>
             <p className="text-neutral-400 text-xs sm:text-sm mt-1">
               Connect directly with our 24/7 front office for room tariffs, wedding lawns, and custom group packages.
             </p>
@@ -75,10 +75,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 className="flex items-start gap-2 hover:text-amber-400 transition-colors group"
               >
                 <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span className="inline-flex items-center gap-1.5 flex-wrap">
+                <address className="not-italic inline-flex items-center gap-1.5 flex-wrap">
                   <span>{RESORT_INFO.address.street}, {RESORT_INFO.address.city}-{RESORT_INFO.address.pincode}, UP</span>
                   <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0" />
-                </span>
+                </address>
               </a>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
@@ -103,9 +103,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
           {/* Col 2: Accommodations */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider font-sans">
               Accommodations
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs">
               <li>
                 <a href="#rooms" className="hover:text-amber-400 transition-colors">
@@ -136,9 +136,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
           {/* Col 3: Experiences & Banquets */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider font-sans">
               Royal Facilities
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs">
               <li>
                 <a href="#banquets" className="hover:text-amber-400 transition-colors">
@@ -175,9 +175,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
           {/* Col 4: Pilgrimage & Sightseeing */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wider font-sans">
               Mirzapur & Transit
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs">
               <li>
                 <a href="#sightseeing" className="hover:text-amber-400 transition-colors">

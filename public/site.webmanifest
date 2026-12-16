@@ -1,0 +1,18 @@
+{
+  "name": "The Vindhyasarthak Resort & Banquet",
+  "short_name": "Vindhyasarthak",
+  "description": "22-room luxury resort, 1,500+ guest wedding lawns, AC banquet hall & Desi Baati Chokha dining near BHU South Campus, Mirzapur.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/image/ResortLogo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

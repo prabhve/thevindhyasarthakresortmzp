@@ -51,7 +51,7 @@ export const ContactLocationSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 lg:py-24 bg-white text-neutral-900 border-b border-neutral-200">
+    <section id="contact" aria-labelledby="contact-heading" className="py-14 sm:py-20 lg:py-24 bg-white text-neutral-900 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -60,7 +60,7 @@ export const ContactLocationSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             <span>Connect & Visit</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
+          <h2 id="contact-heading" className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight text-balance">
             Reach Out to Our <br />
             <span className="font-serif italic text-neutral-700">24/7 Front Office Hospitality Desk</span>
           </h2>
@@ -90,9 +90,9 @@ export const ContactLocationSection: React.FC = () => {
                   <MapPin className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
                   <div>
                     <h4 className="text-xs sm:text-sm font-bold text-neutral-950">Resort Address</h4>
-                    <p className="text-xs text-neutral-700 mt-1 leading-relaxed">
+                    <address className="not-italic text-xs text-neutral-700 mt-1 leading-relaxed">
                       {RESORT_INFO.address.street}, {RESORT_INFO.address.city}, {RESORT_INFO.address.state} - {RESORT_INFO.address.pincode}
-                    </p>
+                    </address>
                     <p className="text-[11px] text-amber-800 font-semibold mt-1">
                       Landmark: Near BHU Rajiv Gandhi South Campus Barkachha
                     </p>

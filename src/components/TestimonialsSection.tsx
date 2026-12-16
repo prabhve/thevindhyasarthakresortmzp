@@ -6,7 +6,7 @@ import { StaggerContainer, StaggerItem } from './ScrollReveal';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-white text-neutral-900 border-b border-neutral-200">
+    <section id="reviews" aria-labelledby="reviews-heading" className="py-14 sm:py-20 lg:py-24 bg-white text-neutral-900 border-b border-neutral-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
@@ -15,7 +15,7 @@ export const TestimonialsSection: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
             <span>Guest Chronicles</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight">
+          <h2 id="reviews-heading" className="text-2xl sm:text-4xl font-bold text-neutral-950 tracking-tight">
             Memories Made at <span className="font-serif italic text-neutral-700">Vindhyasarthak</span>
           </h2>
           <p className="text-neutral-600 text-xs sm:text-sm">
@@ -27,7 +27,7 @@ export const TestimonialsSection: React.FC = () => {
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6" staggerDelay={0.09}>
           {REVIEWS.map((rev) => (
             <StaggerItem key={rev.id} className="h-full">
-              <motion.div
+              <motion.article
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="h-full bg-neutral-50 border border-neutral-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4 hover:border-neutral-400 hover:shadow-md transition-[border-color,box-shadow] shadow-sm"
@@ -41,29 +41,29 @@ export const TestimonialsSection: React.FC = () => {
                       ))}
                     </div>
 
-                    <span className="text-[11px] text-neutral-500 font-mono tabular-nums">
+                    <time className="text-[11px] text-neutral-500 font-mono tabular-nums">
                       {rev.date}
-                    </span>
+                    </time>
                   </div>
 
-                  <Quote className="w-6 h-6 text-neutral-300" />
+                  <Quote className="w-6 h-6 text-neutral-300" aria-hidden="true" />
 
-                  <p className="text-sm text-neutral-700 leading-relaxed italic">
+                  <blockquote className="text-sm text-neutral-700 leading-relaxed italic">
                     "{rev.comment}"
-                  </p>
+                  </blockquote>
                 </div>
 
                 {/* Author footer */}
                 <div className="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div>
-                    <h4 className="text-sm font-bold text-neutral-950">{rev.author}</h4>
+                    <h3 className="text-sm font-bold text-neutral-950 font-sans">{rev.author}</h3>
                     <p className="text-xs text-neutral-500">{rev.location}</p>
                   </div>
                   <span className="self-start sm:self-auto text-[11px] text-neutral-800 font-semibold bg-white px-2.5 py-1 rounded-md border border-neutral-200 shadow-xs">
                     {rev.occasion}
                   </span>
                 </div>
-              </motion.div>
+              </motion.article>
             </StaggerItem>
           ))}
         </StaggerContainer>
